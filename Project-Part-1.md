@@ -5,7 +5,7 @@
     **As an author, posts I create be private to me**
     **As an author, posts I create be private to another author**
     **As an author, posts I create be private to my friends**
-    **As an author, posts I create be private to friends of friends**
+    As an author, posts I create be private to friends of friends
     As an author, posts I create be private to only friends on my host
     **As an author, posts I create can be public**
     **As an author, posts I make can be in simple plain text**
