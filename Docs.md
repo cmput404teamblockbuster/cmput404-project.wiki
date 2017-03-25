@@ -140,8 +140,8 @@ POST eg:
           }
     }
 
-# Responds with 
-# 200 OK
+Responds with 
+200 OK
 
     {
           "query": "addComment",
