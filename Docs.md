@@ -1,72 +1,129 @@
 ## service/api/friendrequest/
 
-POST to this to make a friend request
+Methods Allowed:
+  * POST
+  * GET
+  * DELETE
 
+### GET
+Retrieve all authorized users pending friend requests 
 
     {
-          "query":"friendrequest",
-          "author": {
-                "id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+          "initiator": {
+                "uuid":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
                 "host":"http://127.0.0.1:5454/",
                 "username":"Greg Johnson"
-                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+                "github":"https://github.com/jacob"
           },
-          "friend": {
-                "id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+          "receiver": {
+                "uuid":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
                 "host":"http://127.0.0.1:5454/",
                 "username":"Lara Croft",
-                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+                "github":"https://github.com/jeremy"
           }
+          "status":"Pending"
     }
 
+### POST
 
+creates a user relationship
 
+eg body:
+
+    {
+          "author": {
+                "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Greg Johnson"
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013"
+          },
+          "friend": {
+                "id":"de305d54-75b4-431b-adb2-eb6b9e637281",
+                "host":"http://127.0.0.1:5454/",
+                "displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281"
+          }
+          "status":"Pending",
+          "id":"de305d54-75b4-431b-adb2-eb6b9e637281"
+    }
+
+### DELETE
+deletes or downgrades the relationship status between 2 people. If friends, downgrades to following; if following, deletes relationship.
+
+eg body:
+    
+    {"id":"de305d54-75b4-431b-adb2-eb6b9e637281"}
 
 ## service/api/posts/
+
 retrieves posts marked as public on the server
 
-example response:
+Methods Allowed:
+  * POST
+  * GET
+
+### GET
+
+example GET response:
 
     [
         {
             "author": {
-                "username": "tommy",
+                "displayName": "tommy",
                 "github": null,
-                "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+                "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
+                "host":"127.0.0.1:8000"
+                "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
             },
-            "comments": [],
-            "content": "new post is new",
-            "uuid": "2261b884-450b-4846-a246-dfd45705e20c",
-            "privacy": "privacy_public"
+            "id": 48yd97f-e067-4efe-af78-4a3ba821508,
+            "comment": [],
+            "published":"2015-03-09T13:07:04+00:00"
+            "visibility": "privacy_public"
         },
         {
             "author": {
-                "username": "Tommy",
+                "displayName": "tommy",
                 "github": null,
-                "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+                "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
+                "host":"127.0.0.1:8000"
+                "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
             },
-            "comments": [],
-            "content": "yet another",
-            "uuid": "e593ffd6-69bb-43ae-bfd3-177658f1961d",
-            "privacy": "privacy_public"
-        },
-        {
-            "author": {
-                "username": "Madchen",
-                "github": null,
-                "uuid": "48fe597f-e067-4efe-af78-4a3ba8215088"
-            },
-            "comments": [],
-            "content": "2p",
-            "uuid": "6f792c72-6b85-44db-808b-815b616f71be",
-            "privacy": "privacy_public"
-        }    
+            "id": 48yd97f-e067-4efe-af78-4a3ba821508,
+            "comment": [],
+            "published":"2015-03-09T13:07:04+00:00"
+            "visibility": "privacy_public"
+        }  
     ]
 
+### POST
 
+creates a new post
+
+eg POST body:
+
+    {
+            "author": {
+                "displayName": "tommy",
+                "github": null,
+                "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
+                "host":"127.0.0.1:8000"
+                "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
+            },
+            "id": 48yd97f-e067-4efe-af78-4a3ba821508,
+            "comment": [],
+            "published":"2015-03-09T13:07:04+00:00"
+            "visibility": "privacy_public"
+        } 
 
 
 ## service/api/posts/{uuid}/
+
+Methods allowed:
+  * GET
+  * PUT
+  * DELETE
+
+### GET
 
 retrieves a single post with the given uuid
 
@@ -84,7 +141,9 @@ Example response:
         "privacy": "privacy_public"
     }
 
+### PUT
 
+### DELETE
 
 
 ## service/api/posts/{uuid}/comments/
