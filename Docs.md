@@ -1,4 +1,4 @@
-## service/api/friendrequest/
+# service/api/friendrequest/
 
 Methods Allowed:
   * POST
@@ -54,7 +54,7 @@ eg body:
     
     {"id":"de305d54-75b4-431b-adb2-eb6b9e637281"}
 
-## service/api/posts/
+# service/api/posts/
 
 retrieves posts marked as public on the server
 
@@ -116,7 +116,7 @@ eg POST body:
         } 
 
 
-## service/api/posts/{uuid}/
+# service/api/posts/{uuid}/
 
 Methods allowed:
   * GET
@@ -146,14 +146,19 @@ Example response:
 ### DELETE
 
 
-## service/api/posts/{uuid}/comments/
+# service/api/posts/{uuid}/comments/
+
+Methods Allowed:
+  * GET
+  * POST
+
+### GET
 
 retrieves all comments of a single post with the given uuid
 
-GET eg:
+eg response:
 
     {  
-    "query": "comments",
           # comments about the post
           # return a maximum number of comments
           # A list of posts
@@ -165,31 +170,29 @@ GET eg:
           "previous": "http://service/posts/{post_id}/comments?page=3",
           "comments":[{
                 "author":{
-                      "uuid":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989",
+                      "id":"8d919f29c12e8f97bcbbd34cc908f19ab9496989",
                       "host":"http://127.0.0.1:5454/",
-                      "username":"Greg"
+                      "displayName":"Greg"
+                      "url":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989"
                 },
                 "comment":"Sick Olde English"
                 "published":"2015-03-09T13:07:04+00:00",
-                "uuid":"5471fe89-7697-4625-a06e-b3ad18577b72"
+                "id":"5471fe89-7697-4625-a06e-b3ad18577b72"
           }]
     }
 
 POST eg:
 
     {
-          "query": "addComment",
           "post":"http://whereitcamefrom.com/posts/zzzzz",
           "comment":{
                 "author":{
                 # ID of the Author
                 "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
                 "host":"http://127.0.0.1:5454/",
-                "username":"Greg Johnson",
+                "displayName":"Greg Johnson",
                 # url to the authors information
                 "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
-                # HATEOS url for Github API
-                "github": "http://github.com/gjohnson"
           },
           "comment":"Sick Olde English",
           "contentType":"text/markdown",
@@ -211,7 +214,6 @@ Responds with
     # or if they don't have the visibility 
     # 403 Forbidden 
     {
-          "query": "addComment",
           "success":false,
           "message":"Comment not allowed"
     }
@@ -220,47 +222,92 @@ Responds with
 
 
 
-## service/api/author/
+# service/api/author/
+
+Methods Allowed:
+  * GET
+
+### GET
+
+retrieves a list of the current user's friends
+
+eg response:
+
+    {
+        {
+            "displayName": "tommy",
+            "id": "7e1dda02-148d-4818-8448-3777698e1c78"
+            "url":"127.0.0.1:8000/author/7e1dda02-148d-4818-8448-3777698e1c78"
+            "host:"127.0.0.1:8000"
+        },
+        {
+            "displayName": "tommy",
+            "id": "7e1dda02-148d-4818-8448-3777698e1c78"
+            "url":"127.0.0.1:8000/author/7e1dda02-148d-4818-8448-3777698e1c78"
+            "host:"127.0.0.1:8000"
+        }
+    }
 
 
 
+# service/api/author/posts/
 
-## service/api/author/posts/
+Allowed Methods:
+  * GET
+
+### GET
 
 retrieve posts that are visible to the currently authenticated user
 
+eg response:
+    
 
 
 
+# service/api/author/all/
 
-## service/api/author/all/
+Allowed Methods:
+  * GET
+
+### GET
 
 retrieves all registered users' profiles
-
 
 eg response:
 
     [
         {
-            "username": "Madchen",
+            "displayName": "Madchen",
             "github": null,
-            "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+            "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
+            "host":"127.0.0.1:8000"
+            "url":"127.0.0.1:8000/48fe597f-e067-4efe-af78-4a3ba821508b"
+            "friends":[]
         },
         {
-            "username": "master",
+            "displayName": "master",
             "github": "https://github.com/raddjum.com",
-            "uuid": "6c230034-9add-4979-b875-6ac96aeb6946"
-        },
-        {
-            "username": "tommy",
-            "github": null,
-            "uuid": "7e1dda02-148d-4818-8448-3777698e1c78"
+            "id": "6c230034-9add-4979-b875-6ac96aeb6946"
+            "host":"127.0.0.1:8000",
+            "url":"127.0.0.1:8000/6c230034-9add-4979-b875-6ac96aeb6946",
+            "friends":[
+                {"id":"7e1dda02-148d-4818-8448-3777698e1c78",
+                 "host":"127.0.0.1:8000",
+                 "displayName":"Tommy",
+                 "url":"127.0.0.1:8000/7e1dda02-148d-4818-8448-3777698e1c78"
+            ]
         }
     ]
 
 
 
-## service/api/author/{uuid}/
+# service/api/author/{uuid}/
+
+Methods Allowed:
+  * GET
+
+### GET
+
 Make GET to this to view foreign author's profiles
 
 eg response:
@@ -283,7 +330,12 @@ eg response:
 
 
 
-## service/api/author/{uuid}/posts/
+# service/api/author/{uuid}/posts/
+
+Methods Allowed:
+  * GET
+
+### GET
 
 retrieves posts made by {uuid} visible to the currently authenticated user
 
@@ -291,61 +343,82 @@ eg response:
 
     [
           {"author": {
-                "username": "Timothy", 
+                "displayName": "Timothy", 
                 "github": null, 
-                "uuid": "fabd066c-d30a-46df-9340-ae48f6ead022"
+                "id": "fabd066c-d30a-46df-9340-ae48f6ead022"
+                "host":"127.0.0.1:8000"
+                "url":"127.0.0.1:8000/fabd066c-d30a-46df-9340-ae48f6ead022"
                 }, 
           "comments": [], 
           "content": "making flour and chocolates", 
-          "uuid": "995ff52b-b27a-420e-b464-ee4304524eb1", 
-          "privacy": "privacy_public"
+          "id": "995ff52b-b27a-420e-b464-ee4304524eb1", 
+          "visibility": "privacy_public"
           },
 
           {"author": {
-                "username": "Timothy", 
+                "displayName": "Timothy", 
                 "github": null, 
-                "uuid": "fabd066c-d30a-46df-9340-ae48f6ead022"
+                "id": "fabd066c-d30a-46df-9340-ae48f6ead022"
+                "host":"127.0.0.1:8000"
+                "url":"127.0.0.1:8000/fabd066c-d30a-46df-9340-ae48f6ead022"
                 }, 
           "comments": [], 
           "content": "the outdoors is a great place", 
-          "uuid": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
-          "privacy": "privacy_public"
+          "id": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
+          "visibility": "privacy_public"
           }
     ] 
 
 
 
 
-## service/api/author/{uuid}/friends/
+# service/api/author/{uuid}/friends/
 
-Eg Response:
+Methods Allowed:
+  * GET
+
+###GET
+
+eg Response:
 
     {
-          "query":"friends",
-          # Array of Author UUIDs
-          "authors":[
-                "http://host3/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-                "http://host2/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
-          ] 
+          "author":{
+              "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
+              "host":"127.0.0.1:9000",
+              "displayName":"Tim",
+              "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
+          },
+          "friend":{
+              "id":"de305d54-75b4-41b-adb2-eb6b9e546013",
+              "host":"127.0.0.1:9000",
+              "displayName":"Marko",
+              "url":"127.0.0.1:9000/author/de305d54-75b4-41b-adb2-eb6b9e546013"
+          }
+          "status":"friends",
+          "id":"de305d54-75b4-41b-adb2-eb6b9e54"
     }
 
+*btw, we do this very differently from the way hindle is showing on his version
 
-## service/api/author/{uuid}/friends/{uuid}/
+# service/api/author/{uuid}/friends/{uuid}/
 
-GET eg asks if 2 authors are friends
+Methods Allowed:
+  * GET
 
-    {     "query":"friends",
-          # Array of Author UUIDs
-          "authors":[
-                "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-                "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
-          ],
-          # boolean true or false
+### GET
+
+asks if 2 authors are friends
+
+eg resposne:
+
+    {     
           "friends": true
     }
 
+* this is also implemented very differently from hindles example
 
-
+############################################################################################################
+# we don't have these that are below implemented
 POST asks if anyone in a submitted list is a friend
     
     {
