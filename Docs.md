@@ -22,46 +22,46 @@ POST to this to make a friend request
 
 
 
-###service/api/posts/
+## service/api/posts/
    retrieves posts marked as public on the server
 
-   response:
-   [
-    {
-        "author": {
-            "username": "tommy",
-            "github": null,
-            "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+   example response:
+    [
+        {
+            "author": {
+                "username": "tommy",
+                "github": null,
+                "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+            },
+            "comments": [],
+            "content": "new post is new",
+            "uuid": "2261b884-450b-4846-a246-dfd45705e20c",
+            "privacy": "privacy_public"
         },
-        "comments": [],
-        "content": "new post is new",
-        "uuid": "2261b884-450b-4846-a246-dfd45705e20c",
-        "privacy": "privacy_public"
-    },
-    {
-        "author": {
-            "username": "Tommy",
-            "github": null,
-            "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+        {
+            "author": {
+                "username": "Tommy",
+                "github": null,
+                "uuid": "48fe597f-e067-4efe-af78-4a3ba821508b"
+            },
+            "comments": [],
+            "content": "yet another",
+            "uuid": "e593ffd6-69bb-43ae-bfd3-177658f1961d",
+            "privacy": "privacy_public"
         },
-        "comments": [],
-        "content": "yet another",
-        "uuid": "e593ffd6-69bb-43ae-bfd3-177658f1961d",
-        "privacy": "privacy_public"
-    },
-    {
-        "author": {
-            "username": "Madchen",
-            "github": null,
-            "uuid": "48fe597f-e067-4efe-af78-4a3ba8215088"
-        },
-        "comments": [],
-        "content": "2p",
-        "uuid": "6f792c72-6b85-44db-808b-815b616f71be",
-        "privacy": "privacy_public"
-    }
+        {
+            "author": {
+                "username": "Madchen",
+                "github": null,
+                "uuid": "48fe597f-e067-4efe-af78-4a3ba8215088"
+            },
+            "comments": [],
+            "content": "2p",
+            "uuid": "6f792c72-6b85-44db-808b-815b616f71be",
+            "privacy": "privacy_public"
+        }
     
-]
+    ]
 
 
 
