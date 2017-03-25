@@ -23,9 +23,9 @@ POST to this to make a friend request
 
 
 ## service/api/posts/
-   retrieves posts marked as public on the server
+retrieves posts marked as public on the server
+example response:
 
-   example response:
     [
         {
             "author": {
