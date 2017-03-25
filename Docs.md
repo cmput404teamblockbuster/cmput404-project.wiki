@@ -59,8 +59,7 @@ POST to this to make a friend request
             "content": "2p",
             "uuid": "6f792c72-6b85-44db-808b-815b616f71be",
             "privacy": "privacy_public"
-        }
-    
+        }    
     ]
 
 
