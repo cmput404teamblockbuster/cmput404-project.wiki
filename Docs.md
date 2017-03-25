@@ -205,6 +205,7 @@ eg response:
 Make GET to this to view foreign author's profiles
 
 eg response:
+
     {
           "id":"http://service/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
           "host":"http://127.0.0.1:5454/",
