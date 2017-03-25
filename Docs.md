@@ -8,13 +8,13 @@ POST to this to make a friend request
           "author": {
                 "id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
                 "host":"http://127.0.0.1:5454/",
-                "displayName":"Greg Johnson"
+                "username":"Greg Johnson"
                 "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
           },
           "friend": {
                 "id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
                 "host":"http://127.0.0.1:5454/",
-                "displayName":"Lara Croft",
+                "username":"Lara Croft",
                 "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
           }
     }
@@ -106,13 +106,13 @@ GET eg:
           "previous": "http://service/posts/{post_id}/comments?page=3",
           "comments":[{
                 "author":{
-                      "id":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989",
+                      "uuid":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989",
                       "host":"http://127.0.0.1:5454/",
-                      "displayName":"Greg"
+                      "username":"Greg"
                 },
                 "comment":"Sick Olde English"
                 "published":"2015-03-09T13:07:04+00:00",
-                "guid":"5471fe89-7697-4625-a06e-b3ad18577b72"
+                "uuid":"5471fe89-7697-4625-a06e-b3ad18577b72"
           }]
     }
 
@@ -126,7 +126,7 @@ POST eg:
                 # ID of the Author
                 "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
                 "host":"http://127.0.0.1:5454/",
-                "displayName":"Greg Johnson",
+                "username":"Greg Johnson",
                 # url to the authors information
                 "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
                 # HATEOS url for Github API
@@ -137,7 +137,7 @@ POST eg:
           # ISO 8601 TIMESTAMP
           "published":"2015-03-09T13:07:04+00:00",
           # ID of the Comment (UUID)
-          "guid":"de305d54-75b4-431b-adb2-eb6b9e546013"
+          "uuid":"de305d54-75b4-431b-adb2-eb6b9e546013"
           }
     }
 
@@ -209,7 +209,7 @@ eg response:
     {
           "id":"http://service/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
           "host":"http://127.0.0.1:5454/",
-          "displayName":"Lara",
+          "username":"Lara",
           "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
           "friends": [
                 {
@@ -218,13 +218,7 @@ eg response:
                       "displayName":"Greg",
                       "url": "http://127.0.0.1:5454/author/8d919f29c12e8f97bcbbd34cc908f19ab9496989"
                 }
-          ],
-         # Optional attributes
-         "githubUsername": "lara",
-         "firstName": "Lara",
-         "lastName": "Smith",
-         "email": "lara@lara.com",
-         "bio": "Hi, I'm Lara"
+          ]         
     }
 
 
