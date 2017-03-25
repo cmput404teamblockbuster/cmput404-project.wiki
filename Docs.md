@@ -66,11 +66,12 @@ example response:
 
 
 
-## service/api/posts/<uuid>/
+## service/api/posts/{uuid}/
 
 retrieves a single post with the given uuid
 
 Example response:
+
     {
         "author": {
             "username": "tommy",
