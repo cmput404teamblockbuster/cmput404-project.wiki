@@ -87,7 +87,7 @@ Example response:
 
 
 
-## service/api/posts/<uuid>/comments/
+## service/api/posts/{uuid}/comments/
 
 retrieves all comments of a single post with the given uuid
 
@@ -201,7 +201,7 @@ eg response:
 
 
 
-## service/api/author/<uuid>/
+## service/api/author/{uuid}/
 Make GET to this to view foreign author's profiles
 
 eg response:
@@ -262,7 +262,7 @@ eg response:
 
 
 
-## service/api/author/<uuid>/friends/
+## service/api/author/{uuid}/friends/
 
 Eg Response:
 
@@ -276,7 +276,7 @@ Eg Response:
     }
 
 
-## service/api/author/<uuid>/friends/<uuid>/
+## service/api/author/{uuid}/friends/{uuid}/
 
 GET eg asks if 2 authors are friends
 
@@ -296,7 +296,7 @@ POST asks if anyone in a submitted list is a friend
     
     {
           "query":"friends",
-          "author":"<authorid>",
+          "author":"{authorid}",
           # Array of Author ids
           "authors": [
                 "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
@@ -311,7 +311,7 @@ This POST request is responded with
 
     {
           "query":"friends",
-          "author":"<authorid>", # where <authorid> is the full URL of the author in question
+          "author":"{authorid}", # where {authorid} is the full URL of the author in question
           # Array of Author ids who are friends
           "authors": [
                 "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
