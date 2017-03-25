@@ -1,4 +1,4 @@
-##service/api/friendrequest/
+## service/api/friendrequest/
 
 POST to this to make a friend request
 
