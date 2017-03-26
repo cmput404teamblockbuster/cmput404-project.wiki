@@ -418,6 +418,33 @@ eg resposne:
 * this is also implemented very differently from hindles example
 
 ############################################################################################################
+
+# service/api/posts/{post uuid}/
+
+Methods Allowed:
+  * GET
+
+### GET
+
+retrieves the post with the uuid provided
+
+eg resposne:
+
+{
+    "author": {
+              "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
+              "host":"127.0.0.1:9000",
+              "displayName":"Tim",
+              "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
+    },
+    "comments": [],
+    "contentType": "text/plain",
+    "content": "this is a post",
+    "id": "7cddf760-111b-483c-953d-f8d5a7b8f88c",
+    "visibility": "privacy_public"
+}
+
+
 # we don't have these that are below implemented
 POST asks if anyone in a submitted list is a friend
     
