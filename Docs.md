@@ -6,7 +6,7 @@ Methods Allowed:
   * DELETE
 
 ### GET
-Retrieve all authorized users pending friend requests 
+Retrieve all authorized users pending friend requests (shouldn't be used by another node)
 
     {
           "initiator": {
