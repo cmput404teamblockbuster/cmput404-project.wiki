@@ -430,7 +430,7 @@ retrieves the post with the uuid provided if the right authentication is provide
 
 eg resposne:
 
-{
+
     {
           "author":{
               "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
@@ -443,7 +443,7 @@ eg resposne:
           "id": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
           "visibility": "privacy_public"
           }
-}
+
 
 
 # we don't have these that are below implemented
