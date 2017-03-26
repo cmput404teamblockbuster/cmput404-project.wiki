@@ -426,22 +426,23 @@ Methods Allowed:
 
 ### GET
 
-retrieves the post with the uuid provided
+retrieves the post with the uuid provided if the right authentication is provided
 
 eg resposne:
 
 {
-    "author": {
+    {
+          "author":{
               "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
               "host":"127.0.0.1:9000",
               "displayName":"Tim",
               "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
-    },
-    "comments": [],
-    "contentType": "text/plain",
-    "content": "this is a post",
-    "id": "7cddf760-111b-483c-953d-f8d5a7b8f88c",
-    "visibility": "privacy_public"
+          },
+          "comments": [], 
+          "content": "the outdoors is a great place", 
+          "id": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
+          "visibility": "privacy_public"
+          }
 }
 
 
