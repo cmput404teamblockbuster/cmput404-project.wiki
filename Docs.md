@@ -31,19 +31,51 @@ Time and date objects will be received as UTC time as returned by django.utils.t
 Some requests can return a specified amount of objects and split the rest into pages. If a request supports pagination it will accept the following query parameters:
 * size: The size of each page. This is the amount of items you want returned from each request
 * page: The page to return following the specified size. 
-Example of using the query parameters: >GET http://server/api/request/?size=5&page=2
+
+Example of using the query parameters: 
+>GET http://server/api/request/?size=5&page=2
+
 The response will contain the following variables:
 * "count": An integer of the total amount of items the request has found.
+* "current":The number of the page being returned. 
 * "next": A url to the next page of requests. If there are further pages this will be null.
 * "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
 
 # Common objects
 
+## an author object
+This represents a user on the service.
+* Has an id, displayName, github, host, and url.
+* "id": This is essentially a url to get the author through the api. It contains the host and uuid of the author
+        * Example id: "http://host/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+* "displayName": A string for the name the author has chosen to be known as by aside from their uuid. This name may not be unique across a network of servers but should be the name for the user that is displayed. The name can be 30 character max and may only contain letters, digits, and the @/./+/-/_ characters.
+        * Example name: "Bob"
+* "github": A url to the author's github profile. Currently unused.   
+* "host": The host server of the author. This is the domain name and port of the server where the author originates from. 
+        * Example host: "htttp://example-host.hosts.com/"
+* "url": A url to the author's profile page. It contains the host and uuid of the author.
+        * Example url: "http://host/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+
+eg. of an author:
+
+    {
+    "id": "http://authorland.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+    "displayName": "u33824",
+    "github": http://github.com/author,
+    "host": "http://authorland.com/",
+    "url": "http://authorland.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+    }
+
+**When providing an author for a request, currently only the id and display name needs to be given.**
+
+
+
 ## a user relationship request
+This represents a relationship between two authors. 
 * Has an author, a friend, a status, and an id.
     * "author": The author who initiated the request.
     * "friend": The author who received the request.
-    * "status": The status of the request. Can be:
+    * "status": The status of the request. Can be: (Default = status_friendship_pending) 
         * "status_friendship_pending": This is when the request have not been accepted or ignored by the receiving author. This will be treated as if the author is following the friend.
         * "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
         * "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
@@ -67,7 +99,10 @@ eg. of a relationship request:
             "id": 22
         }
 
+When creating or editing a relationships request, only the author a friend must be provided. The status will default to "status_friendship_pending" if none is provided. The id is handled by the server. 
+
 ## a post object
+This represents a post. 
 * Has an author, comments, contentType, content, id, and visibility.
     * "author": The author who created the post.
     * "comments": A array of the comments that the post has
@@ -83,7 +118,7 @@ eg. of a relationship request:
         * "private_to_one_friend" or "Friends": Viewable only to 1 specfic author.
         * "private_to_me" or "Me": Can only be viewed by the author who posted the post.
         * "privacy_unlisted" or "Unlisted": Can only be viewed with a specific link to the post.
-        * "privacy_server_only" or "Server Only": Can only be viewed by authors on the same server
+        * "privacy_server_only" or "Server Only": Can only be viewed by authors on the same server. Currently not implemented. 
         * "private_to_fof" or "Friends-of-Friends": Currently not implemented. 
 
 eg. of a post:
@@ -107,6 +142,7 @@ eg. of a post:
 
 
 ## a comment object
+This represents a comment in a post.
 * Has a published date, comment, author, and id.
     * published: The date and time that the comment was made.
     * comment: The actual text portion of the comment. 
@@ -127,6 +163,8 @@ eg. of a comment:
         "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
     }
 
+When creating a comment the id will automatically be generated by the server. 
+
 # The API Calls
 
 ## service/api/friendrequest/
@@ -142,15 +180,11 @@ Authentication: Requires HTTP Basic Authentication for a user
 
 Retrieve all of the authorized user's pending friend requests (shouldn't be used by another node).
 
-Queries:
-* size: The amount of the user's pending friend requests to return.
-* page: which page to return if the next page exists
-	
->Example Query: http://server/api/friendrequest/?size=5&page=2
+This request has [pagination](#pagination-parameters)
 
 Returns:
 
-* pagination paramets
+* [pagination variables](#pagination-parameters)
 * "results": An array containing all of the [user relationships requests](#a-user-relationship-request)	
 * "status": The status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 * "id": the server unique id of the request. This is used to delete a request in a restful way. 
@@ -354,30 +388,19 @@ Authentication: Http Basic Authentication is optional
 
 retrieves all comments of a single post with the given post_uuid if the provided authentication has access to the post
 
-Queries:
-* size: The amount of comments to return.
-* page: which page of comments to return. 
-	
->Example Query: http://server/api/{post_uuid}/comments/?size=5&page=2
+This request can have [pagination parameters](#pagination-parameters)
 
 Returns:
-    * "count": The total amount of comments that the post has.
-    * "size": The amount of comments being returned.
-    * "next": A url to the next page of comments. If there are further pages this will be null.
+    * [pagination variables](#pagination-parameters)
     * "prev": A url to the previous page of comments. If there are not previous pages this will be null. 
     * "results": An array of the comments being retrieved. 
 
 eg response:
 
     {  
-          # comments about the post
-          # return a maximum number of comments
-          # A list of posts
           "count": 1023,
           "size": 50,
-          # Do not return next if last page
           "next": "http://service/posts/{post_id}/comments?page=5",
-          # Do not return previous if page is 0.
           "previous": "http://service/posts/{post_id}/comments?page=3",
           "results":[{
                 "author":{
@@ -442,19 +465,12 @@ Authentication: Requires HTTP basic authentication for a user
 
 retrieve posts that are visible and wanted by the currently authenticated user. This includes all of the author's posts, their friend's posts, and posts of authors that they follow or have sent a pending request to. 
 
-Queries:
-* size: The amount of posts to return.
-* page: which page of posts to return. 
-	
->Example Query: GET http://server/api/author/posts?size=5&page=2
+This request can have [pagination parameters](#pagination-parameters)
 
 Returns:
-    * "count": The total amount of posts that the author has wants to see.
-    * "size": The amount of posts being returned.
-    * "current": The current page.
-    * "next": A url to the next page of posts. If there are further pages this will be null.
-    * "prev": A url to the previous page of posts. If there are not previous pages this will be null. 
+    * [pagination variables](#pagination-parameters)
     * "posts": An array of the posts being retrieved. 
+
 eg response:
 
     {
@@ -596,34 +612,30 @@ eg response:
 
 
 
-# just service/api/author/{author_uuid}/friends/
+## just service/api/author/{author_uuid}/friends/
 
 Methods Allowed:
   * GET
 
-###GET
+###GET service/api/author/{author_uuid}/friends/
+
+Authentication: Currently none needed
+
+Gets a list of author object ids of all of the given author's friends
+
+Returns:
+    * "query": The type of query provided to service/api/author/{author_uuid}/. In this case it will be "friends".
+    * "authors": A list of author ids of authors who are friends with the requested author. 
 
 eg Response:
-
-    {
-          "author":{
-              "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-              "host":"127.0.0.1:9000",
-              "displayName":"Tim",
-              "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
-          },
-          "friend":{
-              "id":"de305d54-75b4-41b-adb2-eb6b9e546013",
-              "host":"127.0.0.1:9000",
-              "displayName":"Marko",
-              "url":"127.0.0.1:9000/author/de305d54-75b4-41b-adb2-eb6b9e546013"
-          }
-          "status":"friends",
-          "id":"de305d54-75b4-41b-adb2-eb6b9e54"
-    }
-
-*btw, we do this very differently from the way hindle is showing on his version
-
+   
+{
+    "query": "friends",
+    "authors": [
+        "http://127.0.0.1:8000/profile/bfb5c4ff-ca17-43e0-95ca-3870db075dbc",
+        "http://127.0.0.1:9000/profile/4aae10d5-f5dc-4a9a-9684-5e2a2656b1cf"
+    ]
+}
 
 # service/api/author/{author_uuid}/friends/{author_uuid}/
 
