@@ -7,7 +7,7 @@ Methods Allowed:
 
 ### GET service/api/friendrequest/
 
-Authentication: Requires HTTP Basic Authentication for a user
+Authentication: Requires HTTP Basic Authentication.
 
 Retrieve all of the authorized user's pending friend requests (shouldn't be used by another node).
 
@@ -49,7 +49,7 @@ Example response:
 
 ### POST service/api/friendrequest/
 
-Authentication: Requires HTTP Basic Authentication for a node or user 
+Authentication: Requires HTTP Basic Authentication.
 
 Creates or updates a user relationship
 
@@ -82,7 +82,7 @@ Example body:
 
 ### DELETE service/api/friendrequest/
 
-Authentication: Requires HTTP Basic Authentication for a node or user
+Authentication: Requires HTTP Basic Authentication.
 
 deletes or downgrades the relationship status between 2 people. If friends, downgrades to following; if following, deletes the [relationships](Docs#a-user-relationship-request) .
 
