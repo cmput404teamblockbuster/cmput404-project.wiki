@@ -594,7 +594,7 @@ Methods Allowed:
 
 retrieves a boolean value signifiying if 2 authors are friends
 
-Example Query: http://server/api/author/48fe597f-e067-4efe-af78-4a3ba821508b/friends/48fe597f-e067-4efe-af78-4a3ba825347b/
+>Example Query: http://server/api/author/48fe597f-e067-4efe-af78-4a3ba821508b/friends/48fe597f-e067-4efe-af78-4a3ba825347b/
 
 Returns:
  * "friends": a boolean representing whether the 2 authors are friends. True if the 2 authors are friends and false if they are not friends
