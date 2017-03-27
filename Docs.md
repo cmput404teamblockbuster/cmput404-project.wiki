@@ -244,16 +244,16 @@ Example body:
 
     {
           "author": {
-                "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-                "host":"http://127.0.0.1:5454/",
-                "displayName":"GrExample Johnson"
-                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013"
+                "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "user2",
+                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb"
           },
           "friend": {
-                "id":"de305d54-75b4-431b-adb2-eb6b9e637281",
-                "host":"http://127.0.0.1:5454/",
-                "displayName":"Lara Croft",
-                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281"
+                "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "user1",
+                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537"
           }
           "status":"Pending",
           "id":"de305d54-75b4-431b-adb2-eb6b9e637281"
@@ -337,8 +337,8 @@ Example POST body:
 
     {
             "author": {
-                "displayName": "tommy",
-                "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
+				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+				"displayName": "admin",
             },
             "content": "this is a post",
             "visibility": "privacy_public"
@@ -406,10 +406,10 @@ Example response:
 
     {
           "author":{
-              "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-              "host":"127.0.0.1:9000",
-              "displayName":"Tim",
-              "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
+				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+				"host": "http://127.0.0.1:8000/",
+				"displayName": "admin",
+				"url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
           },
           "comments": [], 
           "content": "the outdoors is a great place", 
@@ -698,5 +698,3 @@ Example resposne:
     {     
           "friends": true
     }
-
-> > 1. * 
