@@ -23,9 +23,12 @@ comment_uuid refers to the uuid of a single comment
 
 All objects are sent and received in JSON format 
 
-## Common objects
+Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
+    * eg: 2015-03-09T13:07:04+00:00
 
-#### a user relationship request
+# Common objects
+
+## a user relationship request
 * Has an author, a friend, a status, and an id.
 
     * author: The author who initiated the request.
@@ -37,10 +40,26 @@ All objects are sent and received in JSON format
         * "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
         * "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
 
-Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
-    * eg: 2015-03-09T13:07:04+00:00
+eg. of a relationship request:
 
-#### a post object
+    {
+            "author": {
+                "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "user1",
+                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537"
+            },
+            "friend": {
+                "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "user2",
+                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb"
+            },
+            "status": "status_friendship_pending",
+            "id": 22
+        }
+
+## a post object
 * Has an author, comments, contentType, content, id, and visibility.
     * author: The author who created the post.
     * comments: A array of the comments that the post has
@@ -57,12 +76,46 @@ Time and date objects will be received as UTC time as returned by django.utils.t
         * "privacy_server_only" or "Server Only": Can only be viewed by authors on the same server
         * "private_to_fof" or "Friends-of-Friends": Currently not implemented. 
 
-#### a comment object
+eg. of a post:
+
+    {
+        "author": {
+            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+            "displayName": "admin",
+            "github": null,
+            "host": "http://127.0.0.1:8000/",
+            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+        },
+        "comments": []
+        "contentType": "text/plain",
+        "content": "hello",
+        "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
+        "visibility": "privacy_public"
+    }
+
+
+
+## a comment object
 * Has a published date, comment, author, and id.
     * published: The date and time that the comment was made.
     * comment: The actual text portion of the comment. 
     * author: The author who made the comment. 
     * id: The uuid of the specific comment. 
+
+eg. of a comment:
+
+    {
+        "published": "2017-03-12T06:02:39.031424Z",
+        "comment": "hello",
+        "author": {
+            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+            "host": "http://127.0.0.1:8000/",
+            "displayName": "admin",
+            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+        },
+        "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
+    }
+
 
 # service/api/friendrequest/
 
