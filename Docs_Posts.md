@@ -8,7 +8,7 @@ Methods Allowed:
 
 ### GET service/api/posts/
 
-Authentication: Currently, none. 
+Authentication: Requires HTTP Basic Authentication
 
 Returns an array of [posts](Docs#a-post-object).
 
@@ -51,8 +51,8 @@ Authentication: Requires HTTP Basic.
 creates a new [post](Docs#a-post-object)
 
 Required: 
-    * "[author](Docs#an-author-object)": The author of the post.
-    * "content": The content of the post. Currently Either plain text or base64 encoding of a jped or png. This must match the contentType being sent with  it. 
+* "[author](Docs#an-author-object)": The author of the post.
+* "content": The content of the post. Currently Either plain text or base64 encoding of a jped or png. This must match the contentType being sent with  it. 
 
 Optional: 
     * "contentType": The content type of the post. Default = "text/plain".
@@ -76,7 +76,7 @@ Methods Allowed:
 
 ### GET service/api/posts/all/
 
-Authentication: Currently none. 
+Authentication: Requires HTTP Basic Authentication
 
 Retrieves all of the public posts accessible to the service via all of its nodes.
 
@@ -209,7 +209,7 @@ Allowed Methods:
 
 ### GET service/api/author/posts/
 
-Authentication: Currently does not require HTTP Basic Authentication.
+Authentication: Requires HTTP Basic Authentication
 
 Retrieve [posts](Docs#a-post-object)s that are visible and wanted by the currently authenticated user. This includes all of the author's posts, their friend's posts, and posts of authors that they follow or have sent a pending request to. 
 
