@@ -45,14 +45,14 @@ The response will contain the following variables:
 ## An author object
 This represents a user on the service.
 * Has an id, displayName, github, host, and url.
-* "id": This is essentially a string of a url to get the author through the api. It contains the host and uuid of the author
+    * "id": This is essentially a string of a url to get the author through the api. It contains the host and uuid of the author
         * Example id: "http://host/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
-* "displayName": A string for the name the author has chosen to be known as by aside from their uuid. This name may not be unique across a network of servers but should be the name for the user that is displayed. The name can be 30 character max and may only contain letters, digits, and the @/./+/-/_ characters.
+    * "displayName": A string for the name the author has chosen to be known as by aside from their uuid. This name may not be unique across a network of servers but should be the name for the user that is displayed. The name can be 30 character max and may only contain letters, digits, and the @/./+/-/_ characters.
         * Example name: "Bob"
-* "github": A url string to the author's github profile. Currently unused.   
-* "host": A string for the host server of the author. This is the domain name and port of the server where the author originates from. 
+    * "github": A url string to the author's github profile. Currently unused.   
+    * "host": A string for the host server of the author. This is the domain name and port of the server where the author originates from. 
         * Example host: "htttp://example-host.hosts.com/"
-* "url": A url string to the author's profile page. It contains the host and uuid of the author.
+    * "url": A url string to the author's profile page. It contains the host and uuid of the author.
         * Example url: "http://host/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
 
 Example of an author:
