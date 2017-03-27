@@ -599,38 +599,3 @@ eg resposne:
           "friends": true
     }
 
-* this is also implemented very differently from hindles example
-
-############################################################################################################
-
-
-
-
-# we don't have these that are below implemented
-POST asks if anyone in a submitted list is a friend
-    
-    {
-          "query":"friends",
-          "author":"{authorid}",
-          # Array of Author ids
-          "authors": [
-                "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-                "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
-                "...",
-                "...",
-                "..."
-          ]
-    }
-
-This POST request is responded with 
-
-    {
-          "query":"friends",
-          "author":"{authorid}", # where {authorid} is the full URL of the author in question
-          # Array of Author ids who are friends
-          "authors": [
-                "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-                "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
-                "..."
-          ]
-    }
