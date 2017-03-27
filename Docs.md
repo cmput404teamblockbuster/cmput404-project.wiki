@@ -30,6 +30,8 @@ The response will contain the following variables:
 * "next": A url to the next page of requests. If there are further pages this will be null.
 * "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
 
+Successful request will also return a 200 or a 201 if something was created. 
+
 ### Intentionally sent server Errors:
 * 400_BAD_REQUEST
     * Should mean the request was formatted incorrectly.
