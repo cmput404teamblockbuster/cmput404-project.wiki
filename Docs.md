@@ -41,6 +41,16 @@ The response will contain the following variables:
 * "next": A url to the next page of requests. If there are further pages this will be null.
 * "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
 
+### Intentionally sent server Errors:
+* 400_BAD_REQUEST
+    * Should mean the request was formatted incorrectly.
+* 401_UNAUTHORIZED
+    * Should mean that proper authentication was not provided.    
+* 403_FORBIDDEN
+    * Should mean that the provided authentication in unable to access the requested resource. 
+* 404_NOT_FOUND
+    * Should mean that the requested resource does not exist. 
+
 # Common objects
 
 ## an author object
@@ -438,22 +448,6 @@ eg POST body:
           }
     }
 
-Responds with 
-200 OK
-
-    {
-          "query": "addComment",
-          "success":true,
-          "message":"Comment Added"
-    }
-    # or if they don't have the visibility 
-    # 403 Forbidden 
-    {
-          "success":false,
-          "message":"Comment not allowed"
-    }
-
-
 ## service/api/author/posts/
 
 Allowed Methods:
@@ -637,12 +631,14 @@ eg Response:
     ]
 }
 
-# service/api/author/{author_uuid}/friends/{author_uuid}/
+## service/api/author/{author_uuid}/friends/{author_uuid}/
 
 Methods Allowed:
   * GET
 
 ### GET
+
+Authentication: Currently none.
 
 retrieves a boolean value signifiying if 2 authors are friends
 
