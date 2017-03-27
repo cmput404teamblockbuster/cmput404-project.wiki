@@ -59,10 +59,10 @@ Time and date objects will be received as UTC time as returned by django.utils.t
 
 #### a comment object
 * Has a published date, comment, author, and id.
-    *published: The date and time that the comment was made.
-    *comment: The actual text portion of the comment. 
-    *author: The author who made the comment. 
-    *id: The uuid of the specific comment. 
+    * published: The date and time that the comment was made.
+    * comment: The actual text portion of the comment. 
+    * author: The author who made the comment. 
+    * id: The uuid of the specific comment. 
 
 # service/api/friendrequest/
 
