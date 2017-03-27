@@ -10,7 +10,7 @@ Methods Allowed:
 
 Authentication: Currently, none. 
 
-Returns an array of [posts](Docs#a-post-object)s which each contain:
+Returns an array of [posts](Docs#a-post-object) which each contain:
 
 example GET response:
 
