@@ -21,9 +21,11 @@ post_uuid refers to the uuid of a single post
 
 comment_uuid refers to the uuid of a single comment 
 
+All objects are sent and received in JSON format 
+
 ## Common objects
 
-##### a user relationship request
+#### a user relationship request
 * Has an author, a friend, a status, and an id.
 
     * author: The author who initiated the request.
@@ -47,17 +49,21 @@ Methods Allowed:
 Retrieve all of the authorized user's pending friend requests (shouldn't be used by another node).
 
 Queries:
-	size: The amount of the user's pending friend requests to return.
-	page: which page to return if the next page exists
+* size: The amount of the user's pending friend requests to return.
+* page: which page to return if the next page exists
 	
-	Example: http://server/api/friendrequest/?size=5&page=2
+>Example: http://server/api/friendrequest/?size=5&page=2
 
 Returns:
 
-"count": An integer of how many friend request the user has.
-"next": A boolean that is true if a page exists after the page that was returned.
-"prev": A boolan that is true if a page exists before the page that was returned.
-"resulst": An array containing all of the [user relationships requests](#a-user-relationship-request)	
+* "count": An integer of how many friend request the user has.
+* "next": A boolean that is true if a page exists after the page that was returned.
+* "prev": A boolan that is true if a page exists before the page that was returned.
+* "results": An array containing all of the [user relationships requests](#a-user-relationship-request)	
+* "status": The status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
+* "id": the server unique id of the request. This is used to delete a request in a restful way. 
+
+eg response:
 
     {
     "count": 2,
@@ -68,13 +74,13 @@ Returns:
             "author": {
                 "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537",
                 "host": "http://127.0.0.1:8000/",
-                "displayName": "user2",
+                "displayName": "user1",
                 "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537"
             },
             "friend": {
                 "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb",
                 "host": "http://127.0.0.1:8000/",
-                "displayName": "john",
+                "displayName": "user2",
                 "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb"
             },
             "status": "status_friendship_pending",
@@ -86,7 +92,13 @@ Returns:
 
 ### POST (Requires HTTP Basic Authentication for a node)
 
-creates a user relationship
+creates a or updates a user relationship
+
+Requires:
+
+* author: The author object of the author who sent the request
+* friend: The author object of the author who received the request
+* "status": The new status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 
 eg body:
 
