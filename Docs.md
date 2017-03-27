@@ -1,3 +1,5 @@
+[#service/api/posts/](#service/api/posts/)
+
 # service/api/friendrequest/
 
 Methods Allowed:
@@ -54,7 +56,7 @@ eg body:
     
     {"id":"de305d54-75b4-431b-adb2-eb6b9e637281"}
 
-# service/api/posts/
+#service/api/posts/
 
 retrieves posts marked as public on the server
 
