@@ -24,16 +24,16 @@ comment_uuid refers to the uuid of a single comment
 ## Common objects
 
 ##### a user relationship request
-Has an author, a friend, a status, and an id.
+* Has an author, a friend, a status, and an id.
 
-author: The author who initiated the request.
+    * author: The author who initiated the request.
 
-friend: The author who received the request.
+    * friend: The author who received the request.
 
-status: The status of the request. can be:
-* "status_friendship_pending": This is when the request have not been accepted or ignored by the receiving author. This will be treated as if the author is following the friend.
-* "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
-* "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
+    * status: The status of the request. can be:
+        * "status_friendship_pending": This is when the request have not been accepted or ignored by the receiving author. This will be treated as if the author is following the friend.
+        * "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
+        * "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
 
 # service/api/friendrequest/
 
@@ -57,7 +57,7 @@ Returns:
 "count": An integer of how many friend request the user has.
 "next": A boolean that is true if a page exists after the page that was returned.
 "prev": A boolan that is true if a page exists before the page that was returned.
-"resulst": An array containing all of the [user relationships requests](#auserrelationshiprequest)	
+"resulst": An array containing all of the [user relationships requests](#a-user-relationship-request)	
 
     {
     "count": 2,
