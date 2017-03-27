@@ -46,7 +46,7 @@ example GET response:
 
 ### POST service/api/posts/
 
-Authentication: Requires HTTP Basic Authentication for a user
+Authentication: Requires HTTP Basic.
 
 creates a new [post](Docs#a-post-object)
 
@@ -121,7 +121,7 @@ Methods Allowed:
 
 ### GET service/api/posts/{post_uuid}/
 
-Authentication: Http Basic Authentication currently not required
+Authentication: Http Basic Authentication is currently not required
 
 Retrieves the [post](Docs#a-post-object) with the post_uuid if the provided authentication has access to the post. 
 
@@ -209,7 +209,7 @@ Allowed Methods:
 
 ### GET service/api/author/posts/
 
-Authentication: Requires HTTP basic authentication for a user
+Authentication: Currently does not require HTTP Basic Authentication.
 
 Retrieve [posts](Docs#a-post-object)s that are visible and wanted by the currently authenticated user. This includes all of the author's posts, their friend's posts, and posts of authors that they follow or have sent a pending request to. 
 
@@ -252,7 +252,7 @@ Methods Allowed:
 
 ### GET service/api/author/{author_uuid}/posts/
 
-Authentication: Requires HTTP Basic authentication for a user or node.
+Authentication: Requires HTTP Basic authentication.
 
 Retrieves posts made by the provided author that are visible to the currently authenticated user.
 
