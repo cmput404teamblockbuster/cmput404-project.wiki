@@ -5,7 +5,7 @@ Allowed Methods:
 
 ### GET service/api/author/local/
 
-Authentication: Requires HTTP Basic Authentication for a user or node.
+Authentication: Requires HTTP Basic Authentication.
 
 retrieves all registered authors' profile information for authors on the local host. 
 
@@ -36,7 +36,7 @@ Allowed Methods:
 
 ### GET service/api/author/all/
 
-Authentication: Requires HTTP Basic Authentication for a user or node.
+Authentication: Requires HTTP Basic Authentication.
 
 Retrieves all registered authors' profile information including profiles for users from different nodes 
 
@@ -70,7 +70,7 @@ Methods Allowed:
 
 ### GET service/api/author/{author_uuid}/
 
-Authentication: Requires HTTP Basic Authentication for a user or node
+Authentication: Requires HTTP Basic Authentication.
 
 Gets the profile information of the requested author including authors foreign to the service on an accepted node.
 
