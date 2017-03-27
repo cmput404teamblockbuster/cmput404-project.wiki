@@ -121,7 +121,7 @@ Methods Allowed:
 
 ### GET service/api/posts/{post_uuid}/
 
-Authentication: Http Basic Authentication is currently not required
+Authentication: Requires HTTP Basic Authentication.
 
 Retrieves the [post](Docs#a-post-object) with the post_uuid if the provided authentication has access to the post. 
 
@@ -152,7 +152,7 @@ Methods Allowed:
 
 ### GET service/api/posts/{post_uuid}/comments/
 
-Authentication: Http Basic Authentication is currently not required
+Authentication: Requires HTTP Basic Authentication.
 
 Retrieves all [comments](Docs#a-comment-object) of a single post with the given post_uuid if the provided authentication has access to the post
 
