@@ -26,6 +26,17 @@ All objects are sent and received in JSON format
 Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
 >eg: 2015-03-09T13:07:04+00:00
 
+### pagination parameters
+
+Some requests can return a specified amount of objects and split the rest into pages. If a request supports pagination it will accept the following query parameters:
+* size: The size of each page. This is the amount of items you want returned from each request
+* page: The page to return following the specified size. 
+Example of using the query parameters: >GET http://server/api/request/?size=5&page=2
+The response will contain the following variables:
+* "count": An integer of the total amount of items the request has found.
+* "next": A url to the next page of requests. If there are further pages this will be null.
+* "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
+
 # Common objects
 
 ## a user relationship request
@@ -139,9 +150,7 @@ Queries:
 
 Returns:
 
-* "count": An integer of how many friend request the user has.
-    * "next": A url to the next page of requests. If there are further pages this will be null.
-    * "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
+* pagination paramets
 * "results": An array containing all of the [user relationships requests](#a-user-relationship-request)	
 * "status": The status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 * "id": the server unique id of the request. This is used to delete a request in a restful way. 
@@ -427,7 +436,7 @@ Responds with
 Allowed Methods:
   * GET
 
-### GET
+### GET service/api/author/posts/
 
 Authentication: Requires HTTP basic authentication for a user
 
@@ -474,14 +483,18 @@ eg response:
 
 
 
-# service/api/author/all/
+## service/api/author/all/
 
 Allowed Methods:
-  * GET
+  * GET service/api/author/all/
 
-### GET
+### GET service/api/author/all/
+
+Authentication: Requires HTTP Basic Authentication for a user or node.
 
 retrieves all registered users' profiles
+
+Returns an array of all users that have an accessible profile on the service. 
 
 eg response:
 
@@ -511,14 +524,24 @@ eg response:
 
 
 
-# just service/api/author/{author_uuid}/
+## just service/api/author/{author_uuid}/
 
 Methods Allowed:
   * GET
 
-### GET
+### GET service/api/author/{author_uuid}/
 
-Make GET to this to view foreign author's profiles
+Authentication: Requires HTTP Basic Authentication for a user or node
+
+Get's the profile information of the required author including authors foreign to the service on an accepted node.
+
+Returns the host, displayName, github, url, and id of an author object.
+
+Uses pageination.
+
+Returns:
+    * pagination parameters
+    * "posts"
 
 eg response:
 
@@ -526,28 +549,19 @@ eg response:
           "id":"http://service/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
           "host":"http://127.0.0.1:5454/",
           "username":"Lara",
-          "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
-          "friends": [
-                {
-                      "id":"8d919f29c12e8f97bcbbd34cc908f19ab9496989",
-                      "host":"http://127.0.0.1:5454/",
-                      "displayName":"Greg",
-                      "url": "http://127.0.0.1:5454/author/8d919f29c12e8f97bcbbd34cc908f19ab9496989"
-                }
-          ]         
+          "url":"http://127.0.0.1:5454/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e"
     }
 
-
-
-
-# service/api/author/{author_uuid}/posts/
+## service/api/author/{author_uuid}/posts/
 
 Methods Allowed:
   * GET
 
 ### GET
 
-retrieves posts made by {author_uuid} visible to the currently authenticated user
+Authentication: Requires HTTP Basic authentication for a user.
+
+retrieves posts made by the provided author that are visible to the currently authenticated user.
 
 eg response: 
 
