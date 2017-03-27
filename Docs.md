@@ -10,7 +10,7 @@ comment_uuid refers to the uuid of a single comment
 
 All objects are sent and received in JSON format 
 
-Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
+Time and date objects will be returned as UTC time as returned by django.utils.timezone.now 
 >Example: 2015-03-09T13:07:04+00:00
 
 ### pagination parameters
