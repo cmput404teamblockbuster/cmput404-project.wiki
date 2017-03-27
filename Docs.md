@@ -1,15 +1,15 @@
-* [service/api/friendrequest/](serviceapifriendrequest)
+* [service/api/friendrequest/](#serviceapifriendrequest)
 * [service/api/posts](#serviceapiposts)
-* [service/api/posts/{author_uuid}/](#serviceapipostsauthoruuid)
-* [service/api/posts/{author_uuid}/comments/](#serviceapipostsauthoruuidcomments)
+* [service/api/posts/{author_uuid}/](#serviceapipostsauthor_uuid)
+* [service/api/posts/{author_uuid}/comments/](#serviceapipostsauthor_uuidcomments)
 * [service/api/author/](#serviceapiauthor)
 * [service/api/author/posts/](#serviceapiauthorposts)
 * [service/api/author/all/](#serviceapiauthorall)
-* [service/api/author/{author_uuid}/](#justserviceapiauthorauthoruuid)
-* [service/api/author/{author_uuid}/posts/](#serviceapiauthorauthoruuidposts)
-* [service/api/author/{author_uuid}/friends/](#justserviceapiauthorauthoruuidfriends)
-* [service/api/author/{author_uuid}/friends/{author_uuid}/](#serviceapiauthorauthoruuidfriendsauthor_uuid)
-* [service/api/posts/{post_author_uuid}/](#serviceapipostspostauthoruuid)
+* [service/api/author/{author_uuid}/](#justserviceapiauthorauthor_uuid)
+* [service/api/author/{author_uuid}/posts/](#serviceapiauthorauthor_uuidposts)
+* [service/api/author/{author_uuid}/friends/](#justserviceapiauthorauthor_uuidfriends)
+* [service/api/author/{author_uuid}/friends/{author_uuid}/](#serviceapiauthorauthor_uuidfriendsauthor_uuid)
+* [service/api/posts/{post_author_uuid}/](#serviceapipostspostauthor_uuid)
  
 # General standards
 All uuids used follow the standard of having hypens
