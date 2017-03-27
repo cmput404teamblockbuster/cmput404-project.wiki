@@ -188,8 +188,8 @@ Authentication: Http Basic Authentication is optional
 creates a [comment](Docs#a-comment-object) on the provided [post](Docs#a-post-object)
 
 Requires: 
-    * "[author](Docs#an-author-object)": The author of the comment
-    * "[comment](Docs#a-comment-object)": The text of the comment. 
+* "[author](Docs#an-author-object)": The author of the comment
+* "[comment](Docs#a-comment-object)": The text of the comment. 
 
 Example POST body:
 
@@ -216,8 +216,8 @@ Retrieve [posts](Docs#a-post-object)s that are visible and wanted by the current
 This request can have [pagination parameters](Docs#pagination-parameters)
 
 Returns:
-    * [pagination variables](Docs#pagination-parameters)
-    * "posts": An array of the [posts](Docs#a-post-object) being retrieved. 
+* [pagination variables](Docs#pagination-parameters)
+* "posts": An array of the [posts](Docs#a-post-object) being retrieved. 
 
 Example response:
 
