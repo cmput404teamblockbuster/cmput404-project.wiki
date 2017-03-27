@@ -13,7 +13,7 @@
  
 # General standards
 All uuids used follow the standard of having hypens
-Example: d96e12e4-e6ac-4f18-9921-46c884f34537
+>Example: d96e12e4-e6ac-4f18-9921-46c884f34537
 
 author_uuid refers to the uuid of a single author
 
@@ -24,7 +24,7 @@ comment_uuid refers to the uuid of a single comment
 All objects are sent and received in JSON format 
 
 Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
-    * eg: 2015-03-09T13:07:04+00:00
+>eg: 2015-03-09T13:07:04+00:00
 
 # Common objects
 
@@ -90,6 +90,7 @@ eg. of a post:
         "content": "hello",
         "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
         "visibility": "privacy_public"
+        "published": "2017-03-12T06:02:39.031424Z",
     }
 
 
@@ -136,8 +137,8 @@ Queries:
 Returns:
 
 * "count": An integer of how many friend request the user has.
-* "next": A boolean that is true if a page exists after the page that was returned.
-* "prev": A boolean that is true if a page exists before the page that was returned.
+    * "next": A url to the next page of requests. If there are further pages this will be null.
+    * "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
 * "results": An array containing all of the [user relationships requests](#a-user-relationship-request)	
 * "status": The status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 * "id": the server unique id of the request. This is used to delete a request in a restful way. 
@@ -221,13 +222,12 @@ Methods Allowed:
 
 ### GET (currently accessible to anyone)
 
-Returns:
+Returns an array of posts which each contain:
 * "author": The author who created the post
 * "id": The uuid of the post
 * "comment": an array of all of the comments on the post
-* "published": The time and date the post was made.
 * "visibility": The privacy setting of the post. 
-
+* "published": The time and date the post was made.
 
 example GET response:
 
@@ -257,6 +257,7 @@ example GET response:
         "content": "hello",
         "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
         "visibility": "privacy_public"
+        "published": "2017-03-12T06:02:39.031424Z",
     }, {MORE POSTS} 
     ]
 
@@ -281,40 +282,42 @@ eg POST body:
                 "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
             },
             "visibility": "privacy_public"
-        } 
+    } 
 
+# service/api/posts/{post_uuid}/
 
-# service/api/posts/{author_uuid}/
-
-Methods allowed:
+Methods Allowed:
   * GET
-  * PUT
-  * DELETE
 
-### GET
+### GET (Http Basic Authentication is optional but will effect the result)
 
-retrieves a single post with the given author_uuid
+retrieves the post with the post_uuid if the provided authentications has access to the post. 
 
-Example response:
+Returns: 
+* "author": The author who created the post
+* "id": The uuid of the post
+* "comment": an array of all of the comments on the post
+* "visibility": The privacy setting of the post. 
+* "published": The time and date the post was made.
+
+eg resposne:
 
     {
-        "author": {
-            "username": "tommy",
-            "github": null,
-            "author_uuid": "7e1dda02-148d-4818-8448-3777698e1c78"
-        },
-        "comments": [],
-        "content": "making a post",
-        "comment_uuid": "e4066f68-f23e-4e67-bd5d-9dbf9840fbed",
-        "privacy": "privacy_public"
+          "author":{
+              "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
+              "host":"127.0.0.1:9000",
+              "displayName":"Tim",
+              "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
+          },
+          "comments": [], 
+          "content": "the outdoors is a great place", 
+          "id": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
+          "visibility": "privacy_public"
+          "published": "2017-03-12T06:02:39.031424Z",
     }
 
-### PUT
 
-### DELETE
-
-
-# service/api/posts/{author_uuid}/comments/
+# service/api/posts/{post_uuid}/comments/
 
 Methods Allowed:
   * GET
@@ -322,7 +325,20 @@ Methods Allowed:
 
 ### GET
 
-retrieves all comments of a single post with the given author_uuid
+retrieves all comments of a single post with the given post_uuid
+
+Queries:
+* size: The amount of comments to return.
+* page: which page of comments to return. 
+	
+>Example Query: http://server/api/{post_uuid}/comments/?size=5&page=2
+
+Returns:
+    * "count": The total amount of comments that the post has.
+    * "size": The amount of comments being returned.
+    * "next": A url to the next page of comments. If there are further pages this will be null.
+    * "prev": A url to the previous page of comments. If there are not previous pages this will be null. 
+    * "results": An array of the comments being retrieved. 
 
 eg response:
 
@@ -336,7 +352,7 @@ eg response:
           "next": "http://service/posts/{post_id}/comments?page=5",
           # Do not return previous if page is 0.
           "previous": "http://service/posts/{post_id}/comments?page=3",
-          "comments":[{
+          "results":[{
                 "author":{
                       "id":"8d919f29c12e8f97bcbbd34cc908f19ab9496989",
                       "host":"http://127.0.0.1:5454/",
@@ -346,7 +362,7 @@ eg response:
                 "comment":"Sick Olde English"
                 "published":"2015-03-09T13:07:04+00:00",
                 "id":"5471fe89-7697-4625-a06e-b3ad18577b72"
-          }]
+          }, [MORE COMMENTS]]
     }
 
 POST eg:
@@ -366,7 +382,7 @@ POST eg:
           "contentType":"text/markdown",
           # ISO 8601 TIMESTAMP
           "published":"2015-03-09T13:07:04+00:00",
-          # ID of the Comment (author_uuid)
+          # ID of the Comment (uuid)
           "author_uuid":"de305d54-75b4-431b-adb2-eb6b9e546013"
           }
     }
@@ -587,30 +603,6 @@ eg resposne:
 
 ############################################################################################################
 
-# service/api/posts/{post_uuid}/
-
-Methods Allowed:
-  * GET
-
-### GET
-
-retrieves the post with the pust_uuid provided if the right authentication is provided
-
-eg resposne:
-
-
-    {
-          "author":{
-              "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
-              "host":"127.0.0.1:9000",
-              "displayName":"Tim",
-              "url":"127.0.0.1:9000/author/de305d54-75b4-431b-adb2-eb6b9e546013"
-          },
-          "comments": [], 
-          "content": "the outdoors is a great place", 
-          "id": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
-          "visibility": "privacy_public"
-    }
 
 
 
