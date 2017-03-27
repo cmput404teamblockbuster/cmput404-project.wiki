@@ -116,15 +116,18 @@ eg. of a comment:
         "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
     }
 
+# The API Calls
 
-# service/api/friendrequest/
+## service/api/friendrequest/
 
 Methods Allowed:
   * POST
   * GET
   * DELETE
 
-### GET (Requires HTTP Basic Authentication for a user)
+### GET service/api/friendrequest/
+
+Authentication: Requires HTTP Basic Authentication for a user
 
 Retrieve all of the authorized user's pending friend requests (shouldn't be used by another node).
 
@@ -170,7 +173,9 @@ eg response:
     ]
 }
 
-### POST (Requires HTTP Basic Authentication for a node)
+### POST service/api/friendrequest/
+
+Authentication: Requires HTTP Basic Authentication for a node or user 
 
 creates or updates a user relationship
 
@@ -201,7 +206,10 @@ eg body:
           "id":"de305d54-75b4-431b-adb2-eb6b9e637281"
     }
 
-### DELETE (Requires HTTP Basic Authentication for a node)
+### DELETE service/api/friendrequest/
+
+Authentication: Requires HTTP Basic Authentication for a node or user
+
 deletes or downgrades the relationship status between 2 people. If friends, downgrades to following; if following, deletes relationship.
 
 Requires:
@@ -212,7 +220,7 @@ eg body:
     
     {"id":"12"}
 
-# service/api/posts/
+## service/api/posts/
 
 retrieves posts marked as public on the server
 
@@ -220,7 +228,9 @@ Methods Allowed:
   * POST
   * GET
 
-### GET (currently accessible to anyone)
+### GET service/api/posts/
+
+Authentication: Currently, none. 
 
 Returns an array of posts which each contain:
 * "author": The author who created the post
@@ -261,12 +271,15 @@ example GET response:
     }, {MORE POSTS} 
     ]
 
-### POST (Requires HTTP Basic Authentication for a user)
+### POST service/api/posts/
+
+Authentication: Requires HTTP Basic Authentication for a user
 
 creates a new post
 
 Required: 
     * "author": The author of the post.
+    * "content": The content of the post. Currently Either plain text or base64 encoding of a jped or png. This must match the contentType being sent with  it. 
 
 Optional: 
     * "contentType": The content type of the post. Default = "text/plain".
@@ -281,17 +294,20 @@ eg POST body:
                 "host":"127.0.0.1:8000"
                 "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
             },
+            "content": "this is a post",
             "visibility": "privacy_public"
     } 
 
-# service/api/posts/{post_uuid}/
+## service/api/posts/{post_uuid}/
 
 Methods Allowed:
   * GET
 
-### GET (Http Basic Authentication is optional but will effect the result)
+### GET service/api/posts/{post_uuid}/
 
-retrieves the post with the post_uuid if the provided authentications has access to the post. 
+Authentication: Http Basic Authentication is optional
+
+retrieves the post with the post_uuid if the provided authentication has access to the post. 
 
 Returns: 
 * "author": The author who created the post
@@ -317,15 +333,17 @@ eg resposne:
     }
 
 
-# service/api/posts/{post_uuid}/comments/
+## service/api/posts/{post_uuid}/comments/
 
 Methods Allowed:
   * GET
   * POST
 
-### GET
+### GET service/api/posts/{post_uuid}/comments/
 
-retrieves all comments of a single post with the given post_uuid
+Authentication: Http Basic Authentication is optional
+
+retrieves all comments of a single post with the given post_uuid if the provided authentication has access to the post
 
 Queries:
 * size: The amount of comments to return.
@@ -365,25 +383,26 @@ eg response:
           }, [MORE COMMENTS]]
     }
 
-POST eg:
+### POST service/api/posts/{post_uuid}/comments/
+
+Authentication: Http Basic Authentication is optional
+
+creates a comment on the provided post
+
+Requires: 
+    * "author": The author of the comment
+    * "comment": The text of the comment. 
+
+eg POST body:
 
     {
-          "post":"http://whereitcamefrom.com/posts/zzzzz",
-          "comment":{
+          "comment":"this is a comment",
+          "author":{
                 "author":{
-                # ID of the Author
                 "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
                 "host":"http://127.0.0.1:5454/",
                 "displayName":"Greg Johnson",
-                # url to the authors information
                 "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
-          },
-          "comment":"Sick Olde English",
-          "contentType":"text/markdown",
-          # ISO 8601 TIMESTAMP
-          "published":"2015-03-09T13:07:04+00:00",
-          # ID of the Comment (uuid)
-          "author_uuid":"de305d54-75b4-431b-adb2-eb6b9e546013"
           }
     }
 
@@ -403,48 +422,55 @@ Responds with
     }
 
 
-
-
-
-# service/api/author/
-
-Methods Allowed:
-  * GET
-
-### GET
-
-retrieves a list of the current user's friends
-
-eg response:
-
-    {
-        {
-            "displayName": "tommy",
-            "id": "7e1dda02-148d-4818-8448-3777698e1c78"
-            "url":"127.0.0.1:8000/author/7e1dda02-148d-4818-8448-3777698e1c78"
-            "host:"127.0.0.1:8000"
-        },
-        {
-            "displayName": "tommy",
-            "id": "7e1dda02-148d-4818-8448-3777698e1c78"
-            "url":"127.0.0.1:8000/author/7e1dda02-148d-4818-8448-3777698e1c78"
-            "host:"127.0.0.1:8000"
-        }
-    }
-
-
-
-# service/api/author/posts/
+## service/api/author/posts/
 
 Allowed Methods:
   * GET
 
 ### GET
 
-retrieve posts that are visible to the currently authenticated user
+Authentication: Requires HTTP basic authentication for a user
 
+retrieve posts that are visible and wanted by the currently authenticated user. This includes all of the author's posts, their friend's posts, and posts of authors that they follow or have sent a pending request to. 
+
+Queries:
+* size: The amount of posts to return.
+* page: which page of posts to return. 
+	
+>Example Query: GET http://server/api/author/posts?size=5&page=2
+
+Returns:
+    * "count": The total amount of posts that the author has wants to see.
+    * "size": The amount of posts being returned.
+    * "current": The current page.
+    * "next": A url to the next page of posts. If there are further pages this will be null.
+    * "prev": A url to the previous page of posts. If there are not previous pages this will be null. 
+    * "posts": An array of the posts being retrieved. 
 eg response:
-    
+
+    {
+    "count": 5,
+    "current": 1,
+    "next": "https://warm-hollows-14698.herokuapp.com/api/author/posts/?page=2&size=4",
+    "previous": null,
+    "size": "4",
+    "posts": [
+        {
+            "visibility": "privacy_public",
+            "contentType": "text/plain",
+            "published": "2010-07-22 8:23:19.171297+00:00",
+            "author": {
+                "host": "http://127.0.0.1:5454/",
+                "displayName": "u15024",
+                "github": null,
+                "url": "http://127.0.0.1:5454/profile/cf273568-0d2c-4901-8acb-0600195bccf8",
+                "id": "http://127.0.0.1:5454/api/author/cf273568-0d2c-4901-8acb-0600195bccf8"
+            },
+            "content": "this is a post",
+            "comments": [],
+            "id": "0cf680d0-5b3e-47cc-8337-c0b93a58be6c"
+        }, (MORE POSTS)
+    ]
 
 
 
