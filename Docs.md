@@ -32,10 +32,37 @@ All objects are sent and received in JSON format
 
     * friend: The author who received the request.
 
-    * status: The status of the request. can be:
+    * status: The status of the request. Can be:
         * "status_friendship_pending": This is when the request have not been accepted or ignored by the receiving author. This will be treated as if the author is following the friend.
         * "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
         * "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
+
+Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
+    * eg: 2015-03-09T13:07:04+00:00
+
+#### a post object
+* Has an author, comments, contentType, content, id, and visibility.
+    * author: The author who created the post.
+    * comments: A array of the comments that the post has
+    * contentType: The content type of the content in the post. Should currently be text/plain for a text post.
+    * content: The content of the post. This is where the actual text of the post will be.
+    * id: A uuid that represents the specific post
+    * published: The date and time that the post was created.
+    * visibility: Determines who will have access to viewing and or commenting on the post. Can be:
+        * "privacy_public" or "Public": The post is publicly viewable by anyone. 
+        * "private_to_all_friends" or "Friends": Viewable to friends of the author. 
+        * "private_to_one_friend" or "Friends": Viewable only to 1 specfic author.
+        * "private_to_me" or "Me": Can only be viewed by the author who posted the post.
+        * "privacy_unlisted" or "Unlisted": Can only be viewed with a specific link to the post.
+        * "privacy_server_only" or "Server Only": Can only be viewed by authors on the same server
+        * "private_to_fof" or "Friends-of-Friends": Currently not implemented. 
+
+#### a comment object
+* Has a published date, comment, author, and id.
+    *published: The date and time that the comment was made.
+    *comment: The actual text portion of the comment. 
+    *author: The author who made the comment. 
+    *id: The uuid of the specific comment. 
 
 # service/api/friendrequest/
 
@@ -58,7 +85,7 @@ Returns:
 
 * "count": An integer of how many friend request the user has.
 * "next": A boolean that is true if a page exists after the page that was returned.
-* "prev": A boolan that is true if a page exists before the page that was returned.
+* "prev": A boolean that is true if a page exists before the page that was returned.
 * "results": An array containing all of the [user relationships requests](#a-user-relationship-request)	
 * "status": The status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 * "id": the server unique id of the request. This is used to delete a request in a restful way. 
@@ -98,7 +125,9 @@ Requires:
 
 * "author": The author object of the author who sent the request
 * "friend": The author object of the author who received the request
-* "status": The new status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
+
+Optional:
+* "status": The new status of the relationship as shown in a [user relationships requests](#a-user-relationship-request). If status is not provided it will automatically be set to "status_pending". 
 
 eg body:
 
@@ -124,7 +153,7 @@ deletes or downgrades the relationship status between 2 people. If friends, down
 
 Requires:
 
-* "id": The id of relationship to be altered. 
+* "id": The id of the relationship to be altered. 
 
 eg body:
     
@@ -140,35 +169,43 @@ Methods Allowed:
 
 ### GET
 
+Returns:
+* "author": The author who created the post
+* id: The uuid of the post
+* "comment": an array of all of the comments on the post
+* "published": The time and date the post was made.
+* "visibility": The privacy setting of the post. 
+
+
 example GET response:
 
     [
-        {
-            "author": {
-                "displayName": "tommy",
-                "github": null,
-                "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
-                "host":"127.0.0.1:8000"
-                "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
-            },
-            "id": 48yd97f-e067-4efe-af78-4a3ba821508,
-            "comment": [],
-            "published":"2015-03-09T13:07:04+00:00"
-            "visibility": "privacy_public"
+    {
+        "author": {
+            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+            "displayName": "admin",
+            "github": null,
+            "host": "http://127.0.0.1:8000/",
+            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
         },
-        {
-            "author": {
-                "displayName": "tommy",
-                "github": null,
-                "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
-                "host":"127.0.0.1:8000"
-                "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
-            },
-            "id": 48yd97f-e067-4efe-af78-4a3ba821508,
-            "comment": [],
-            "published":"2015-03-09T13:07:04+00:00"
-            "visibility": "privacy_public"
-        }  
+        "comments": [
+            {
+                "published": "2017-03-12T06:02:39.031424Z",
+                "comment": "hello",
+                "author": {
+                    "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+                    "host": "http://127.0.0.1:8000/",
+                    "displayName": "admin",
+                    "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+                },
+                "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
+            }
+        ],
+        "contentType": "text/plain",
+        "content": "hello",
+        "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
+        "visibility": "privacy_public"
+    }, {MORE POSTS} 
     ]
 
 ### POST
