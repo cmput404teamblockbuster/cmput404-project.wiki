@@ -111,13 +111,13 @@ Returns:
 
 Example Response:
    
-{
-    "query": "friends",
-    "authors": [
-        "http://127.0.0.1:8000/profile/bfb5c4ff-ca17-43e0-95ca-3870db075dbc",
-        "http://127.0.0.1:9000/profile/4aae10d5-f5dc-4a9a-9684-5e2a2656b1cf"
-    ]
-}
+    {
+        "query": "friends",
+        "authors": [
+            "http://127.0.0.1:8000/profile/bfb5c4ff-ca17-43e0-95ca-3870db075dbc",
+            "http://127.0.0.1:9000/profile/4aae10d5-f5dc-4a9a-9684-5e2a2656b1cf"
+        ]
+    }
 
 # service/api/author/{author_uuid}/friends/{author_uuid}/
 
