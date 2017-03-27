@@ -30,12 +30,9 @@ Time and date objects will be received as UTC time as returned by django.utils.t
 
 ## a user relationship request
 * Has an author, a friend, a status, and an id.
-
-    * author: The author who initiated the request.
-
-    * friend: The author who received the request.
-
-    * status: The status of the request. Can be:
+    * "author": The author who initiated the request.
+    * "friend": The author who received the request.
+    * "status": The status of the request. Can be:
         * "status_friendship_pending": This is when the request have not been accepted or ignored by the receiving author. This will be treated as if the author is following the friend.
         * "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
         * "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
@@ -61,13 +58,15 @@ eg. of a relationship request:
 
 ## a post object
 * Has an author, comments, contentType, content, id, and visibility.
-    * author: The author who created the post.
-    * comments: A array of the comments that the post has
-    * contentType: The content type of the content in the post. Should currently be text/plain for a text post.
-    * content: The content of the post. This is where the actual text of the post will be.
-    * id: A uuid that represents the specific post
-    * published: The date and time that the post was created.
-    * visibility: Determines who will have access to viewing and or commenting on the post. Can be:
+    * "author": The author who created the post.
+    * "comments": A array of the comments that the post has
+    * "contentType": (Default="text/plain") The content type of the content in the post. Should currently be:
+        * "text/plain" for a text post.
+        * "image/FILE_TYPE;base64" for an image post where FILE_TYPE can be "PNG" or "JPED
+    * "content": The content of the post. This is where the actual text or base64 encoding of the post will be.
+    * "id": A uuid that represents the specific post
+    * "published": The date and time that the post was created.
+    * "visibility": (Default="privacy_public") Determines who will have access to viewing and or commenting on the post. Can be:
         * "privacy_public" or "Public": The post is publicly viewable by anyone. 
         * "private_to_all_friends" or "Friends": Viewable to friends of the author. 
         * "private_to_one_friend" or "Friends": Viewable only to 1 specfic author.
@@ -132,7 +131,7 @@ Queries:
 * size: The amount of the user's pending friend requests to return.
 * page: which page to return if the next page exists
 	
->Example: http://server/api/friendrequest/?size=5&page=2
+>Example Query: http://server/api/friendrequest/?size=5&page=2
 
 Returns:
 
@@ -172,7 +171,7 @@ eg response:
 
 ### POST (Requires HTTP Basic Authentication for a node)
 
-creates a or updates a user relationship
+creates or updates a user relationship
 
 Requires:
 
@@ -220,11 +219,11 @@ Methods Allowed:
   * POST
   * GET
 
-### GET
+### GET (currently accessible to anyone)
 
 Returns:
 * "author": The author who created the post
-* id: The uuid of the post
+* "id": The uuid of the post
 * "comment": an array of all of the comments on the post
 * "published": The time and date the post was made.
 * "visibility": The privacy setting of the post. 
@@ -243,7 +242,7 @@ example GET response:
         },
         "comments": [
             {
-                "published": "2017-03-12T06:02:39.031424Z",
+                "published": "2015-03-12T08:03:39.031424Z",
                 "comment": "hello",
                 "author": {
                     "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
@@ -261,23 +260,26 @@ example GET response:
     }, {MORE POSTS} 
     ]
 
-### POST
+### POST (Requires HTTP Basic Authentication for a user)
 
 creates a new post
+
+Required: 
+    * "author": The author of the post.
+
+Optional: 
+    * "contentType": The content type of the post. Default = "text/plain".
+    * visibility": The visibility setting for the post. Default = "privacy_public".
 
 eg POST body:
 
     {
             "author": {
                 "displayName": "tommy",
-                "github": null,
                 "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
                 "host":"127.0.0.1:8000"
                 "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
             },
-            "id": 48yd97f-e067-4efe-af78-4a3ba821508,
-            "comment": [],
-            "published":"2015-03-09T13:07:04+00:00"
             "visibility": "privacy_public"
         } 
 
