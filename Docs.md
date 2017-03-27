@@ -1,4 +1,26 @@
-[#service/api/posts/](#service/api/posts/)
+* [service/api/friendrequest/](serviceapifriendrequest)
+* [service/api/posts](#serviceapiposts)
+* [service/api/posts/{author_uuid}/](#serviceapipostsauthoruuid)
+* [service/api/posts/{author_uuid}/comments/](#serviceapipostsauthoruuidcomments)
+* [service/api/author/](#serviceapiauthor)
+* [service/api/author/posts/](#serviceapiauthorposts)
+* [service/api/author/all/](#serviceapiauthorall)
+* [service/api/author/{author_uuid}/](#justserviceapiauthorauthoruuid)
+* [service/api/author/{author_uuid}/posts/](#serviceapiauthorauthoruuidposts)
+* [service/api/author/{author_uuid}/friends/](#justserviceapiauthorauthoruuidfriends)
+* [service/api/author/{author_uuid}/friends/{author_uuid}/](#serviceapiauthorauthoruuidfriendsauthor_uuid)
+* [service/api/posts/{post_author_uuid}/](#serviceapipostspostauthoruuid)
+ 
+# General standards
+All uuids used follow the standard of having hypens
+Example: d96e12e4-e6ac-4f18-9921-46c884f34537
+
+author_uuid refers to the uuid of a single author
+post_uuid refers to the uuid of a single post
+comment_uuid refers to the uuid of a single comment 
+
+
+
 
 # service/api/friendrequest/
 
@@ -7,26 +29,52 @@ Methods Allowed:
   * GET
   * DELETE
 
-### GET
-Retrieve all authorized users pending friend requests (shouldn't be used by another node)
+### GET (Requires HTTP Basic Authentication for a user)
+
+Retrieve all of the authorized user's pending friend requests (shouldn't be used by another node).
+
+Queries:
+	size: The amount of the user's pending friend requests to return.
+	page: which page to return if the next page exists
+	
+	Example: http://server/api/friendrequest/?size=5&page=2
+
+Returns:
+
+"count": An integer of how many friend request the user has.
+"next": A boolean that is true if a page exists after the page that was returned.
+"prev": A boolan that is true if a page exists before the page that was returned.
+"resuls": An array containing the friend request.
+	A friend request has an author, a friend, a status, and an id.
+		
+
 
     {
-          "initiator": {
-                "uuid":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
-                "host":"http://127.0.0.1:5454/",
-                "username":"Greg Johnson"
-                "github":"https://github.com/jacob"
-          },
-          "receiver": {
-                "uuid":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
-                "host":"http://127.0.0.1:5454/",
-                "username":"Lara Croft",
-                "github":"https://github.com/jeremy"
-          }
-          "status":"Pending"
-    }
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+        {
+            "author": {
+                "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "user2",
+                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537"
+            },
+            "friend": {
+                "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb",
+                "host": "http://127.0.0.1:8000/",
+                "displayName": "john",
+                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb"
+            },
+            "status": "status_friendship_pending",
+            "id": 22
+        },
+        {A SECOND FRIEND}
+    ]
+}
 
-### POST
+### POST (Requires HTTP Basic Authentication for a node)
 
 creates a user relationship
 
@@ -56,7 +104,7 @@ eg body:
     
     {"id":"de305d54-75b4-431b-adb2-eb6b9e637281"}
 
-#service/api/posts/
+# service/api/posts/
 
 retrieves posts marked as public on the server
 
@@ -118,7 +166,7 @@ eg POST body:
         } 
 
 
-# service/api/posts/{uuid}/
+# service/api/posts/{author_uuid}/
 
 Methods allowed:
   * GET
@@ -127,7 +175,7 @@ Methods allowed:
 
 ### GET
 
-retrieves a single post with the given uuid
+retrieves a single post with the given author_uuid
 
 Example response:
 
@@ -135,11 +183,11 @@ Example response:
         "author": {
             "username": "tommy",
             "github": null,
-            "uuid": "7e1dda02-148d-4818-8448-3777698e1c78"
+            "author_uuid": "7e1dda02-148d-4818-8448-3777698e1c78"
         },
         "comments": [],
         "content": "making a post",
-        "uuid": "e4066f68-f23e-4e67-bd5d-9dbf9840fbed",
+        "comment_uuid": "e4066f68-f23e-4e67-bd5d-9dbf9840fbed",
         "privacy": "privacy_public"
     }
 
@@ -148,7 +196,7 @@ Example response:
 ### DELETE
 
 
-# service/api/posts/{uuid}/comments/
+# service/api/posts/{author_uuid}/comments/
 
 Methods Allowed:
   * GET
@@ -156,7 +204,7 @@ Methods Allowed:
 
 ### GET
 
-retrieves all comments of a single post with the given uuid
+retrieves all comments of a single post with the given author_uuid
 
 eg response:
 
@@ -200,8 +248,8 @@ POST eg:
           "contentType":"text/markdown",
           # ISO 8601 TIMESTAMP
           "published":"2015-03-09T13:07:04+00:00",
-          # ID of the Comment (UUID)
-          "uuid":"de305d54-75b4-431b-adb2-eb6b9e546013"
+          # ID of the Comment (author_uuid)
+          "author_uuid":"de305d54-75b4-431b-adb2-eb6b9e546013"
           }
     }
 
@@ -303,7 +351,7 @@ eg response:
 
 
 
-# service/api/author/{uuid}/
+# just service/api/author/{author_uuid}/
 
 Methods Allowed:
   * GET
@@ -332,14 +380,14 @@ eg response:
 
 
 
-# service/api/author/{uuid}/posts/
+# service/api/author/{author_uuid}/posts/
 
 Methods Allowed:
   * GET
 
 ### GET
 
-retrieves posts made by {uuid} visible to the currently authenticated user
+retrieves posts made by {author_uuid} visible to the currently authenticated user
 
 eg response: 
 
@@ -374,7 +422,7 @@ eg response:
 
 
 
-# service/api/author/{uuid}/friends/
+# just service/api/author/{author_uuid}/friends/
 
 Methods Allowed:
   * GET
@@ -402,7 +450,7 @@ eg Response:
 
 *btw, we do this very differently from the way hindle is showing on his version
 
-# service/api/author/{uuid}/friends/{uuid}/
+# service/api/author/{author_uuid}/friends/{author_uuid}/
 
 Methods Allowed:
   * GET
@@ -421,14 +469,14 @@ eg resposne:
 
 ############################################################################################################
 
-# service/api/posts/{post uuid}/
+# service/api/posts/{post_uuid}/
 
 Methods Allowed:
   * GET
 
 ### GET
 
-retrieves the post with the uuid provided if the right authentication is provided
+retrieves the post with the pust_uuid provided if the right authentication is provided
 
 eg resposne:
 
