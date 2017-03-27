@@ -16,11 +16,24 @@ All uuids used follow the standard of having hypens
 Example: d96e12e4-e6ac-4f18-9921-46c884f34537
 
 author_uuid refers to the uuid of a single author
+
 post_uuid refers to the uuid of a single post
+
 comment_uuid refers to the uuid of a single comment 
 
+## Common objects
 
+##### a user relationship request
+Has an author, a friend, a status, and an id.
 
+author: The author who initiated the request.
+
+friend: The author who received the request.
+
+status: The status of the request. can be:
+* "status_friendship_pending": This is when the request have not been accepted or ignored by the receiving author. This will be treated as if the author is following the friend.
+* "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
+* "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
 
 # service/api/friendrequest/
 
@@ -44,10 +57,7 @@ Returns:
 "count": An integer of how many friend request the user has.
 "next": A boolean that is true if a page exists after the page that was returned.
 "prev": A boolan that is true if a page exists before the page that was returned.
-"resuls": An array containing the friend request.
-	A friend request has an author, a friend, a status, and an id.
-		
-
+"resulst": An array containing all of the [user relationships requests](#auserrelationshiprequest)	
 
     {
     "count": 2,
