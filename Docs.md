@@ -1,9 +1,8 @@
 * [service/api/friendrequest/](#serviceapifriendrequest)
 * [service/api/posts](#serviceapiposts)
 * [service/api/posts/all/](#serviceapipostsall)
-* [service/api/posts/{author_uuid}/](#serviceapipostsauthor_uuid)
-* [service/api/posts/{author_uuid}/comments/](#serviceapipostsauthor_uuidcomments)
-* [service/api/author/](#serviceapiauthor)
+* [service/api/posts/{post_uuid}/](#serviceapipostspost_uuid)
+* [service/api/posts/{post_uuid}/comments/](#serviceapipostspost_uuidcomments)
 * [service/api/author/posts/](#serviceapiauthorposts)
 * [service/api/author/local/](#serviceapiauthorall)
 * [service/api/author/all/](#serviceapiauthorall)
@@ -11,7 +10,7 @@
 * [service/api/author/{author_uuid}/posts/](#serviceapiauthorauthor_uuidposts)
 * [service/api/author/{author_uuid}/friends/](#justserviceapiauthorauthor_uuidfriends)
 * [service/api/author/{author_uuid}/friends/{author_uuid}/](#serviceapiauthorauthor_uuidfriendsauthor_uuid)
- 
+    
 # General standards
 All uuids used follow the standard of having hypens
 >Example: d96e12e4-e6ac-4f18-9921-46c884f34537
@@ -25,7 +24,7 @@ comment_uuid refers to the uuid of a single comment
 All objects are sent and received in JSON format 
 
 Time and date objects will be received as UTC time as returned by django.utils.timezone.now 
->eg: 2015-03-09T13:07:04+00:00
+>Example: 2015-03-09T13:07:04+00:00
 
 ### pagination parameters
 
@@ -37,7 +36,7 @@ Example of using the query parameters:
 >GET http://server/api/request/?size=5&page=2
 
 The response will contain the following variables:
-* "count": An integer of the total amount of items the request has found.
+* "count": An intExampleer of the total amount of items the request has found.
 * "current":The number of the page being returned. 
 * "next": A url to the next page of requests. If there are further pages this will be null.
 * "prev": A url to the previous page of requests. If there are not previous pages this will be null. 
@@ -54,20 +53,20 @@ The response will contain the following variables:
 
 # Common objects
 
-## an author object
+## An author object
 This represents a user on the service.
 * Has an id, displayName, github, host, and url.
-* "id": This is essentially a url to get the author through the api. It contains the host and uuid of the author
+* "id": This is essentially a string of a url to get the author through the api. It contains the host and uuid of the author
         * Example id: "http://host/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
 * "displayName": A string for the name the author has chosen to be known as by aside from their uuid. This name may not be unique across a network of servers but should be the name for the user that is displayed. The name can be 30 character max and may only contain letters, digits, and the @/./+/-/_ characters.
         * Example name: "Bob"
-* "github": A url to the author's github profile. Currently unused.   
-* "host": The host server of the author. This is the domain name and port of the server where the author originates from. 
+* "github": A url string to the author's github profile. Currently unused.   
+* "host": A string for the host server of the author. This is the domain name and port of the server where the author originates from. 
         * Example host: "htttp://example-host.hosts.com/"
-* "url": A url to the author's profile page. It contains the host and uuid of the author.
+* "url": A url string to the author's profile page. It contains the host and uuid of the author.
         * Example url: "http://host/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
 
-eg. of an author:
+Example of an author:
 
     {
     "id": "http://authorland.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
@@ -81,9 +80,9 @@ eg. of an author:
 
 
 
-## a user relationship request
+## A user relationship request
 This represents a relationship between two authors. 
-* Has an author, a friend, a status, and an id.
+* Has an author, a friend (another author object), a status, and an id.
     * "author": The author who initiated the request.
     * "friend": The author who received the request.
     * "status": The status of the request. Can be: (Default = status_friendship_pending) 
@@ -91,7 +90,7 @@ This represents a relationship between two authors.
         * "status_following": This is when the request has been ignored by the receiving author. In this case the initiating author will receive the friend's public posts in their stream.
         * "status_friends": This is when the request has been accepted by the receiving author. The two authors will be treated as friends so the friend's posts will show up in their stream and they will be able to view and comment on posts private to friends. 
 
-eg. of a relationship request:
+Example of a relationship request:
 
     {
             "author": {
@@ -112,7 +111,7 @@ eg. of a relationship request:
 
 When creating or editing a relationships request, only the author a friend must be provided. The status will default to "status_friendship_pending" if none is provided. The id is handled by the server. 
 
-## a post object
+## A post object
 This represents a post. 
 * Has an author, comments, contentType, content, id, and visibility.
     * "author": The author who created the post.
@@ -132,7 +131,7 @@ This represents a post.
         * "privacy_server_only" or "Server Only": Can only be viewed by authors on the same server. Currently not implemented. 
         * "private_to_fof" or "Friends-of-Friends": Currently not implemented. 
 
-eg. of a post:
+Example of a post:
 
     {
         "author": {
@@ -152,15 +151,15 @@ eg. of a post:
 
 
 
-## a comment object
-This represents a comment in a post.
+## A comment object
+This represents a comment on a specific post.
 * Has a published date, comment, author, and id.
     * published: The date and time that the comment was made.
-    * comment: The actual text portion of the comment. 
+    * comment: The actual text string portion of the comment. 
     * author: The author who made the comment. 
     * id: The uuid of the specific comment. 
 
-eg. of a comment:
+Example of a comment:
 
     {
         "published": "2017-03-12T06:02:39.031424Z",
@@ -200,7 +199,7 @@ Returns:
 * "status": The status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 * "id": the server unique id of the request. This is used to delete a request in a restful way. 
 
-eg response:
+Example response:
 
     {
     "count": 2,
@@ -241,13 +240,13 @@ Requires:
 Optional:
 * "status": The new status of the relationship as shown in a [user relationships requests](#a-user-relationship-request). If status is not provided it will automatically be set to "status_pending". 
 
-eg body:
+Example body:
 
     {
           "author": {
                 "id":"de305d54-75b4-431b-adb2-eb6b9e546013",
                 "host":"http://127.0.0.1:5454/",
-                "displayName":"Greg Johnson"
+                "displayName":"GrExample Johnson"
                 "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013"
           },
           "friend": {
@@ -264,13 +263,13 @@ eg body:
 
 Authentication: Requires HTTP Basic Authentication for a node or user
 
-deletes or downgrades the relationship status between 2 people. If friends, downgrades to following; if following, deletes relationship.
+deletes or downgrades the relationship status between 2 people. If friends, downgrades to following; if following, deletes the [relationships](#a-user-relationship-request) .
 
 Requires:
 
 * "id": The id of the relationship to be altered. 
 
-eg body:
+Example body:
     
     {"id":"12"}
 
@@ -286,12 +285,7 @@ Methods Allowed:
 
 Authentication: Currently, none. 
 
-Returns an array of posts which each contain:
-* "author": The author who created the post
-* "id": The uuid of the post
-* "comment": an array of all of the comments on the post
-* "visibility": The privacy setting of the post. 
-* "published": The time and date the post was made.
+Returns an array of [posts](#a-post-object)s which each contain:
 
 example GET response:
 
@@ -329,24 +323,22 @@ example GET response:
 
 Authentication: Requires HTTP Basic Authentication for a user
 
-creates a new post
+creates a new [post](#a-post-object)
 
 Required: 
-    * "author": The author of the post.
+    * "[author](#an-author-object)": The author of the post.
     * "content": The content of the post. Currently Either plain text or base64 encoding of a jped or png. This must match the contentType being sent with  it. 
 
 Optional: 
     * "contentType": The content type of the post. Default = "text/plain".
     * visibility": The visibility setting for the post. Default = "privacy_public".
 
-eg POST body:
+Example POST body:
 
     {
             "author": {
                 "displayName": "tommy",
                 "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
-                "host":"127.0.0.1:8000"
-                "url":"127.0.0.1:8000/author/48fe597f-e067-4efe-af78-4a3ba821508b"
             },
             "content": "this is a post",
             "visibility": "privacy_public"
@@ -363,16 +355,17 @@ Authentication: Currently none.
 
 Retrieves all of the public posts accessible to the service via all of its nodes.
 
-Returns an array of posts.
+Returns an array of [posts](#a-post-object).
 
-eg response:
+Example response:
+
     [
     {
         "content": "Hello World",
         "id": "dcaff220-4a8a-4bd5-bbcc-3c8258ce1594",
         "comments": [
             {
-                "author": {
+               "author": {
                     "host": "http://example-server.com/",
                     "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
                     "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
@@ -405,16 +398,11 @@ Methods Allowed:
 
 Authentication: Http Basic Authentication is optional
 
-Retrieves the post with the post_uuid if the provided authentication has access to the post. 
+Retrieves the [post](#a-post-object) with the post_uuid if the provided authentication has access to the post. 
 
-Returns: 
-* "author": The author who created the post
-* "id": The uuid of the post
-* "comment": an array of all of the comments on the post
-* "visibility": The privacy setting of the post. 
-* "published": The time and date the post was made.
+Returns a [post](#a-post-object)
 
-eg resposne:
+Example response:
 
     {
           "author":{
@@ -441,16 +429,14 @@ Methods Allowed:
 
 Authentication: Http Basic Authentication is optional
 
-retrieves all comments of a single post with the given post_uuid if the provided authentication has access to the post
+retrieves all [comments](#a-comment-object) of a single post with the given post_uuid if the provided authentication has access to the post
 
 This request can have [pagination parameters](#pagination-parameters)
 
 Returns:
-    * [pagination variables](#pagination-parameters)
-    * "prev": A url to the previous page of comments. If there are not previous pages this will be null. 
-    * "results": An array of the comments being retrieved. 
+    * "results": An array of the [comments](#a-comment-object) being retrieved. 
 
-eg response:
+Example response:
 
     {  
           "count": 1023,
@@ -461,7 +447,7 @@ eg response:
                 "author":{
                       "id":"8d919f29c12e8f97bcbbd34cc908f19ab9496989",
                       "host":"http://127.0.0.1:5454/",
-                      "displayName":"Greg"
+                      "displayName":"GrExample"
                       "url":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989"
                 },
                 "comment":"Sick Olde English"
@@ -474,22 +460,20 @@ eg response:
 
 Authentication: Http Basic Authentication is optional
 
-creates a comment on the provided post
+creates a [comment](#a-comment-object) on the provided [post](#a-post-object)
 
 Requires: 
-    * "author": The author of the comment
-    * "comment": The text of the comment. 
+    * "[author](#an-author-object)": The author of the comment
+    * "[comment](#a-comment-object)": The text of the comment. 
 
-eg POST body:
+Example POST body:
 
     {
           "comment":"this is a comment",
           "author":{
                 "author":{
                 "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
-                "host":"http://127.0.0.1:5454/",
-                "displayName":"Greg Johnson",
-                "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+                "displayName":"GrExample Johnson",
           }
     }
 
@@ -502,15 +486,15 @@ Allowed Methods:
 
 Authentication: Requires HTTP basic authentication for a user
 
-retrieve posts that are visible and wanted by the currently authenticated user. This includes all of the author's posts, their friend's posts, and posts of authors that they follow or have sent a pending request to. 
+retrieve [posts](#a-post-object)s that are visible and wanted by the currently authenticated user. This includes all of the author's posts, their friend's posts, and posts of authors that they follow or have sent a pending request to. 
 
 This request can have [pagination parameters](#pagination-parameters)
 
 Returns:
     * [pagination variables](#pagination-parameters)
-    * "posts": An array of the posts being retrieved. 
+    * "posts": An array of the [posts](#a-post-object) being retrieved. 
 
-eg response:
+Example response:
 
     {
     "count": 5,
@@ -545,11 +529,11 @@ Allowed Methods:
 
 Authentication: Requires HTTP Basic Authentication for a user or node.
 
-retrieves all registered users' profile information for authors on the local host. 
+retrieves all registered authors' profile information for authors on the local host. 
 
-Returns an array of all users that have created an account on the service. 
+Returns an array of all [authors](#an-author-object) that have created an account on the service. 
 
-eg response:
+Example response:
 
     [
         {
@@ -576,11 +560,11 @@ Allowed Methods:
 
 Authentication: Requires HTTP Basic Authentication for a user or node.
 
-retrieves all registered users' profile information including profiles for users from different nodes 
+retrieves all registered authors' profile information including profiles for users from different nodes 
 
-Returns an array of all users that have an accessible profile on the service. 
+Returns an array of all [authors](#an-author-object) that have an accessible profile on the service. 
 
-eg response:
+Example response:
 
     [
         {
@@ -610,17 +594,11 @@ Methods Allowed:
 
 Authentication: Requires HTTP Basic Authentication for a user or node
 
-Get's the profile information of the required author including authors foreign to the service on an accepted node.
+Gets the profile information of the requested author including authors foreign to the service on an accepted node.
 
-Returns the host, displayName, github, url, and id of an author object.
+Returns the host, displayName, github, url, and id of an [author object](#an-author-object).
 
-Uses pageination.
-
-Returns:
-    * pagination parameters
-    * "posts"
-
-eg response:
+Example response:
 
     {
           "id":"http://service/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
@@ -634,41 +612,44 @@ eg response:
 Methods Allowed:
   * GET
 
-### GET
+### GET service/api/author/{author_uuid}/posts/
 
-Authentication: Requires HTTP Basic authentication for a user.
+Authentication: Requires HTTP Basic authentication for a user or node.
 
 retrieves posts made by the provided author that are visible to the currently authenticated user.
 
-eg response: 
+Uses [pageination](#pagination-parameters).
 
-    [
-          {"author": {
-                "displayName": "Timothy", 
-                "github": null, 
-                "id": "fabd066c-d30a-46df-9340-ae48f6ead022"
-                "host":"127.0.0.1:8000"
-                "url":"127.0.0.1:8000/fabd066c-d30a-46df-9340-ae48f6ead022"
-                }, 
-          "comments": [], 
-          "content": "making flour and chocolates", 
-          "id": "995ff52b-b27a-420e-b464-ee4304524eb1", 
-          "visibility": "privacy_public"
-          },
+Returns:
+    * pagination parameters
+    * "[posts](#a-post-object)": An array of the requested user's posts that are visiable to the authorized entity
 
-          {"author": {
-                "displayName": "Timothy", 
-                "github": null, 
-                "id": "fabd066c-d30a-46df-9340-ae48f6ead022"
-                "host":"127.0.0.1:8000"
-                "url":"127.0.0.1:8000/fabd066c-d30a-46df-9340-ae48f6ead022"
-                }, 
-          "comments": [], 
-          "content": "the outdoors is a great place", 
-          "id": "d77cf3cc-0d8c-4ea1-b58e-642a2e688aa1", 
-          "visibility": "privacy_public"
-          }
-    ] 
+Example response: 
+
+    {
+    "count": 5,
+    "current": 1,
+    "next": null,
+    "previous": null,
+    "size": 1000,
+    "posts": [
+        {
+            "author": {
+                "id": "https://example.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+                "displayName": "u33824",
+                "github": null,
+                "host": "http://example.com/",
+                "url": "http://example.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+            },
+            "comments": [],
+            "contentType": "text/plain",
+            "content": "vasndosakdmas",
+            "id": "38f7a080-ac83-4fde-acdd-cd18b5795c00",
+            "visibility": "privacy_public",
+            "published": "2071-09-27 00:00:00.000000+00:00"
+        }, (MORE POSTS)
+		]
+	}
 
 
 
@@ -678,17 +659,17 @@ eg response:
 Methods Allowed:
   * GET
 
-###GET service/api/author/{author_uuid}/friends/
+### GET service/api/author/{author_uuid}/friends/
 
 Authentication: Currently none needed
 
-Gets a list of author object ids of all of the given author's friends
+Gets a list of [author object](#an-author-object) ids of all of the given author's friends
 
 Returns:
     * "query": The type of query provided to service/api/author/{author_uuid}/. In this case it will be "friends".
     * "authors": A list of author ids of authors who are friends with the requested author. 
 
-eg Response:
+Example Response:
    
 {
     "query": "friends",
@@ -703,20 +684,19 @@ eg Response:
 Methods Allowed:
   * GET
 
-### GET
+### GET service/api/author/{author_uuid}/friends/{author_uuid}/
 
 Authentication: Currently none.
 
 retrieves a boolean value signifiying if 2 authors are friends
 
->Example Query: http://server/api/author/48fe597f-e067-4efe-af78-4a3ba821508b/friends/48fe597f-e067-4efe-af78-4a3ba825347b/
-
 Returns:
  * "friends": a boolean representing whether the 2 authors are friends. True if the 2 authors are friends and false if they are not friends
 
-eg resposne:
+Example resposne:
 
     {     
           "friends": true
     }
 
+> > 1. * 
