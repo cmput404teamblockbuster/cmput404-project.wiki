@@ -13,6 +13,8 @@ All objects are sent and received in JSON format
 Time and date objects will be returned as UTC time as returned by django.utils.timezone.now 
 >Example: 2015-03-09T13:07:04+00:00
 
+In order to use many features of the api a server must either be the server running the api or be plugged into the server as a node. Nodes that link to different hosts can be added by system administrators. With the right username and password a remote server is able to use HTTP Basic Authentication in order to make requests that require such authentication.  
+
 ### pagination parameters
 
 Some requests can return a specified amount of objects and split the rest into pages. If a request supports pagination it will accept the following query parameters:
