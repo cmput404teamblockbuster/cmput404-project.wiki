@@ -1,15 +1,16 @@
 * [service/api/friendrequest/](#serviceapifriendrequest)
 * [service/api/posts](#serviceapiposts)
+* [service/api/posts/all/](#serviceapipostsall)
 * [service/api/posts/{author_uuid}/](#serviceapipostsauthor_uuid)
 * [service/api/posts/{author_uuid}/comments/](#serviceapipostsauthor_uuidcomments)
 * [service/api/author/](#serviceapiauthor)
 * [service/api/author/posts/](#serviceapiauthorposts)
+* [service/api/author/local/](#serviceapiauthorall)
 * [service/api/author/all/](#serviceapiauthorall)
 * [service/api/author/{author_uuid}/](#justserviceapiauthorauthor_uuid)
 * [service/api/author/{author_uuid}/posts/](#serviceapiauthorauthor_uuidposts)
 * [service/api/author/{author_uuid}/friends/](#justserviceapiauthorauthor_uuidfriends)
 * [service/api/author/{author_uuid}/friends/{author_uuid}/](#serviceapiauthorauthor_uuidfriendsauthor_uuid)
-* [service/api/posts/{post_author_uuid}/](#serviceapipostspostauthor_uuid)
  
 # General standards
 All uuids used follow the standard of having hypens
@@ -351,6 +352,50 @@ eg POST body:
             "visibility": "privacy_public"
     } 
 
+## service/api/posts/all/
+
+Methods Allowed:
+  * GET
+
+### GET service/api/posts/all/
+
+Authentication: Currently none. 
+
+Retrieves all of the public posts accessible to the service via all of its nodes.
+
+Returns an array of posts.
+
+eg response:
+    [
+    {
+        "content": "Hello World",
+        "id": "dcaff220-4a8a-4bd5-bbcc-3c8258ce1594",
+        "comments": [
+            {
+                "author": {
+                    "host": "http://example-server.com/",
+                    "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+                    "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+                    "displayName": "Georfge"
+                },
+                "comment": "Comment on Hello World",
+                "published": "2017-03-27T08:37:56.207748Z",
+                "id": "99c504cf-a04b-4fe3-97ba-b6a33e84c554"
+            }
+        ],
+        "contentType": "text/plain",
+        "author": {
+            "displayName": "George",
+            "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+            "github": null,
+            "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+            "host": "http://example-server.com"
+        },
+        "published": "1972-06-05 12:19:22.823634+00:00",
+        "visibility": "privacy_public"
+    }, (MORE POSTS)
+    ]
+
 ## service/api/posts/{post_uuid}/
 
 Methods Allowed:
@@ -360,7 +405,7 @@ Methods Allowed:
 
 Authentication: Http Basic Authentication is optional
 
-retrieves the post with the post_uuid if the provided authentication has access to the post. 
+Retrieves the post with the post_uuid if the provided authentication has access to the post. 
 
 Returns: 
 * "author": The author who created the post
@@ -491,8 +536,37 @@ eg response:
         }, (MORE POSTS)
     ]
 
+## service/api/author/local/
 
+Allowed Methods:
+  * GET service/api/author/local/
 
+### GET service/api/author/local/
+
+Authentication: Requires HTTP Basic Authentication for a user or node.
+
+retrieves all registered users' profile information for authors on the local host. 
+
+Returns an array of all users that have created an account on the service. 
+
+eg response:
+
+    [
+        {
+            "displayName": "Madchen",
+            "github": null,
+            "id": "http://some-server.com:8000/api/author48fe597f-e067-4efe-af78-4a3ba821508b"
+            "host":"http://some-server.com:8000/"
+            "url":"http://some-server.com:8000/profile/48fe597f-e067-4efe-af78-4a3ba821508b"
+        },
+        {
+            "displayName": "johnathan",
+            "github": "https://github.com/raddjum.com",
+            "id": "cf273568-0d2c-4901-8acb-0600195bccf8"
+            "host":"http://some-server.com:8000/",
+            "url":"http://some-server.com:8000/profile/cf273568-0d2c-4901-8acb-0600195bccf8",
+        }
+    ]
 ## service/api/author/all/
 
 Allowed Methods:
@@ -502,7 +576,7 @@ Allowed Methods:
 
 Authentication: Requires HTTP Basic Authentication for a user or node.
 
-retrieves all registered users' profiles
+retrieves all registered users' profile information including profiles for users from different nodes 
 
 Returns an array of all users that have an accessible profile on the service. 
 
@@ -513,22 +587,15 @@ eg response:
             "displayName": "Madchen",
             "github": null,
             "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
-            "host":"127.0.0.1:8000"
-            "url":"127.0.0.1:8000/48fe597f-e067-4efe-af78-4a3ba821508b"
-            "friends":[]
+            "host":"http://some-server.com:8000/"
+            "url":"http://some-server.com:8000/48fe597f-e067-4efe-af78-4a3ba821508b"
         },
         {
             "displayName": "master",
             "github": "https://github.com/raddjum.com",
             "id": "6c230034-9add-4979-b875-6ac96aeb6946"
-            "host":"127.0.0.1:8000",
-            "url":"127.0.0.1:8000/6c230034-9add-4979-b875-6ac96aeb6946",
-            "friends":[
-                {"id":"7e1dda02-148d-4818-8448-3777698e1c78",
-                 "host":"127.0.0.1:8000",
-                 "displayName":"Tommy",
-                 "url":"127.0.0.1:8000/7e1dda02-148d-4818-8448-3777698e1c78"
-            ]
+            "host":"http://example-server.com:9000/",
+            "url":"http://example-server.com:9000/profile/6c230034-9add-4979-b875-6ac96aeb6946",
         }
     ]
 
