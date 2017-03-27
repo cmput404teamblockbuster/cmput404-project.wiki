@@ -133,7 +133,7 @@ Retrieves a boolean value signifying if 2 provided authors are friends.
 Returns:
  * "friends": a boolean representing whether the 2 authors are friends. True if the 2 authors are friends and false if they are not friends
 
-Example resposne:
+Example response:
 
     {     
           "friends": true
