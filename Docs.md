@@ -96,8 +96,8 @@ creates a or updates a user relationship
 
 Requires:
 
-* author: The author object of the author who sent the request
-* friend: The author object of the author who received the request
+* "author": The author object of the author who sent the request
+* "friend": The author object of the author who received the request
 * "status": The new status of the relationship as shown in a [user relationships requests](#a-user-relationship-request)
 
 eg body:
@@ -119,12 +119,16 @@ eg body:
           "id":"de305d54-75b4-431b-adb2-eb6b9e637281"
     }
 
-### DELETE
+### DELETE (Requires HTTP Basic Authentication for a node)
 deletes or downgrades the relationship status between 2 people. If friends, downgrades to following; if following, deletes relationship.
+
+Requires:
+
+* "id": The id of relationship to be altered. 
 
 eg body:
     
-    {"id":"de305d54-75b4-431b-adb2-eb6b9e637281"}
+    {"id":"12"}
 
 # service/api/posts/
 
