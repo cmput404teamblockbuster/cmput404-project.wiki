@@ -8,6 +8,7 @@ Main Differences:
  * they have a 'friends'(array) attribute that I assume will store condensed author objects similar to those stored in 'followers'
 
 TEAM 5:
+
     {
       "userName": "george",
       "profileUrl": "http://foundbook.herokuapp.com/profile/da9e3b5e-129c-11e7-bed9-c6b8d91b14ba/",
@@ -27,6 +28,7 @@ TEAM 5:
     }
 
 ours:
+
     {
           "id":"http://service/author/9de17f29c12e8f97bcbbd34cc908f1baba40658e",
           "host":"http://127.0.0.1:5454/",
