@@ -106,8 +106,8 @@ Authentication: Currently none needed
 Gets a list of [author object](Docs#an-author-object) ids of all of the given author's friends.
 
 Returns:
-    * "query": The type of query provided to service/api/author/{author_uuid}/. In this case it will be "friends".
-    * "authors": A list of author ids of authors who are friends with the requested author. 
+* "query": The type of query provided to service/api/author/{author_uuid}/. In this case it will be "friends".
+* "authors": A list of author ids of authors who are friends with the requested author. 
 
 Example Response:
    
