@@ -77,7 +77,7 @@ Example body:
                 "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537"
           }
           "status":"Pending",
-          "id":"de305d54-75b4-431b-adb2-eb6b9e637281"
+          "id":"6"
     }
 
 ### DELETE service/api/friendrequest/
