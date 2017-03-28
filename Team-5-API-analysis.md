@@ -1,3 +1,6 @@
+
+# service/api/author/{author_uuid}/
+
 Main Differences:
 
  * we spell it 'username'. team5 spells 'userName'
