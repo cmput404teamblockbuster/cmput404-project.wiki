@@ -106,7 +106,7 @@ When creating or editing a relationships request, only the author a friend must 
 
 ## A post object
 This represents a post. 
-* Has an author, comments, contentType, content, id, and visibility.
+* Has an author, comments, contentType, content, id, published date, title, description, and visibility.
     * "author": The author who created the post.
     * "comments": A array of the comments that the post has
     * "contentType": (Default="text/plain") The content type of the content in the post. Should currently be:
@@ -115,6 +115,8 @@ This represents a post.
     * "content": The content of the post. This is where the actual text or base64 encoding of the post will be.
     * "id": A uuid that represents the specific post
     * "published": The date and time that the post was created.
+    * "title": A string that represents the title of a post as set by an author
+    * "description": A string that represents the description of a post as set by an author
     * "visibility": (Default="privacy_public") Determines who will have access to viewing and or commenting on the post. Can be:
         * "privacy_public" or "Public": The post is publicly viewable by anyone. 
         * "private_to_all_friends" or "Friends": Viewable to friends of the author. 
@@ -140,6 +142,9 @@ Example of a post:
         "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
         "visibility": "privacy_public"
         "published": "2017-03-12T06:02:39.031424Z",
+        "title": "This is a title"
+        "description": "This is a description"
+ 
     }
 
 
