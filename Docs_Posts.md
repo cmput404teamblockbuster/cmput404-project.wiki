@@ -41,6 +41,8 @@ example GET response:
         "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
         "visibility": "privacy_public"
         "published": "2017-03-12T06:02:39.031424Z",
+        "title": "Hello World",
+        "description: "This is a useless post"
     }, {MORE POSTS} 
     ]
 
@@ -57,6 +59,8 @@ Required:
 Optional: 
     * "contentType": The content type of the post. Default = "text/plain".
     * visibility": The visibility setting for the post. Default = "privacy_public".
+    * description: The description of the post's contents as set by the sender.
+    * title: The title of the post as set by the author.
 
 Example POST body:
 
