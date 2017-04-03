@@ -65,7 +65,8 @@ Example of an author:
     "displayName": "u33824",
     "github": http://github.com/author,
     "host": "http://authorland.com/",
-    "url": "http://authorland.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+    "url": "http://authorland.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+    "bio": "I was born in this example before being written in this documentation"
     }
 
 **When providing an author for a request, currently only the id and display name needs to be given.**
