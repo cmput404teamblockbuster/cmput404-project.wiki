@@ -106,29 +106,37 @@ When creating or editing a relationships request, only the author a friend must 
 
 ## A post object
 This represents a post. 
-* Has an author, comments, contentType, content, id, published date, title, description, and visibility.
+* Has an author, comments, contentType, content, id, published date, title, source, origin, description, and visibility.
     * "author": The author who created the post.
     * "comments": A array of the comments that the post has
     * "contentType": (Default="text/plain") The content type of the content in the post. Should currently be:
         * "text/plain" for a text post.
-        * "image/FILE_TYPE;base64" for an image post where FILE_TYPE can be "PNG" or "JPED
+        * "image/FILE_TYPE;base64" for an image post where FILE_TYPE can be "PNG" or "JPEG" or "BAPPLICATION"
     * "content": The content of the post. This is where the actual text or base64 encoding of the post will be.
-    * "id": A uuid that represents the specific post
+    * "id": A uuid that represents the specific post.
     * "published": The date and time that the post was created.
-    * "title": A string that represents the title of a post as set by an author
-    * "description": A string that represents the description of a post as set by an author
-    * "visibility": (Default="privacy_public") Determines who will have access to viewing and or commenting on the post. Can be:
+    * "title": A string that represents the title of a post as set by an author.
+    * "source": A string of the host url that the post was retrieved from.
+    * "origin": A string of the host url that the post was created on.
+    * "description": A string that represents the description of a post as set by an author.
+    * "visibility": (Default="privacy_public") Determines who will have access to viewing and or commenting on the post.
+    * "visibleTo": A list of author ids that the post is visible to if the visibility is set to "private_to". 
+Can be:
         * "privacy_public" or "Public": The post is publicly viewable by anyone. 
         * "private_to_all_friends" or "Friends": Viewable to friends of the author. 
-        * "private_to_one_friend" or "Friends": Viewable only to 1 specfic author.
+        * "private_to" or "Specified Users": Viewable only to a list of specific users
         * "private_to_me" or "Me": Can only be viewed by the author who posted the post.
         * "privacy_unlisted" or "Unlisted": Can only be viewed with a specific link to the post.
-        * "privacy_server_only" or "Server Only": Can only be viewed by authors on the same server. Currently not implemented. 
-        * "private_to_fof" or "Friends-of-Friends": Currently not implemented. 
+        * "privacy_server_only" or "Server Only": Can only be viewed only by friends on the same server. 
+        * "private_to_fof" or "Friends-of-Friends": Viewable to authors who share a friend with the post's author 
 
 Example of a post:
 
     {
+        "title": "This is a title",
+        "source": "http://www.example-source.com",
+        "origin": "http://www.example-source.com",
+        "description": "this is a post's description"
         "author": {
             "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
             "displayName": "admin",
@@ -142,9 +150,7 @@ Example of a post:
         "id": "5497c650-7b75-41d7-9234-8dcf6d4a5165",
         "visibility": "privacy_public"
         "published": "2017-03-12T06:02:39.031424Z",
-        "title": "This is a title"
-        "description": "This is a description"
- 
+        "visableTo": []
     }
 
 
