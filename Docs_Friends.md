@@ -98,6 +98,7 @@ Example body:
 
 Methods Allowed:
   * GET
+  * POST
 
 ### GET service/api/author/{author_uuid}/friends/
 
@@ -117,6 +118,37 @@ Example Response:
             "http://127.0.0.1:8000/profile/bfb5c4ff-ca17-43e0-95ca-3870db075dbc",
             "http://127.0.0.1:9000/profile/4aae10d5-f5dc-4a9a-9684-5e2a2656b1cf"
         ]
+    }
+
+### POST service/api/author/{author_uuid}/friends/
+
+Send a list of [author object](Docs#an-author-object) ids to get back a list of [author object](Docs#an-author-object) ids that are friends with the given author
+
+Requires:
+* A list of author_ids
+
+Example Body:
+
+    {
+	"query":"friends",
+	"author":"{author_id}",
+	"authors": [
+	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
+            "http://127.0.0.1:5454/author/f34505af-4bdf-acbb-3141-59a534cb03cc",
+  	]
+    }
+
+Example Response
+
+    {
+	"query":"friends",
+ 	"author":"{author_id}", # where {author_id} is the full URL of the author in question
+ 	# Array of Author ids who are friends
+	"authors": [
+	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
+  	]
     }
 
 # service/api/author/{author_uuid}/friends/{author_uuid}/
