@@ -13,7 +13,7 @@ All objects are sent and received in JSON format
 Time and date objects will be returned as UTC time as returned by django.utils.timezone.now 
 >Example: 2015-03-09T13:07:04+00:00
 
-In order to use many features of the api a server must either be the server running the api or be plugged into the server as a node. Nodes that link to different hosts can be added by system administrators. With the right username and password a remote server is able to use HTTP Basic Authentication in order to make requests that require such authentication.  
+In order to use many features of the api a server must either be the server running the api or be plugged into the server as a node. Nodes that link to different hosts can be added by system administrators. With the right username and password a remote server is able to use HTTP Basic Authentication in order to make requests that require such authentication. Nodes will be treated as special accounts granting them access rights allowing them to get all of any user's posts that are not "privacy_server_only" and to add/edit/delete relationship objects.  
 
 ### pagination parameters
 
