@@ -48,24 +48,24 @@ Successful request will also return a 200 or a 201 if something was created.
 This represents a user on the service.
 * Has an id, displayName, github, host, url, and bio.
     * "id": This is essentially a string of a url to get the author through the api. It contains the host and uuid of the author
-        * Example id: "http://host/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+        * Example id: "http://host/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
     * "displayName": A string for the name the author has chosen to be known as by aside from their uuid. This name may not be unique across a network of servers but should be the name for the user that is displayed. The name can be 30 character max and may only contain letters, digits, and the @/./+/-/_ characters.
         * Example name: "Bob"
     * "github": A url string to the author's github profile. Currently unused.   
     * "host": A string for the host server of the author. This is the domain name and port of the server where the author originates from. 
         * Example host: "htttp://example-host.hosts.com/"
     * "url": A url string to the author's profile page. It contains the host and uuid of the author.
-        * Example url: "http://host/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+        * Example url: "http://host/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
     * "bio": A string of an author's bio that can be set to any text by an author.
 
 Example of an author:
 
     {
-    "id": "http://authorland.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+    "id": "http://authorland.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
     "displayName": "u33824",
     "github": http://github.com/author,
     "host": "http://authorland.com/",
-    "url": "http://authorland.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+    "url": "http://authorland.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
     "bio": "I was born in this example before being written in this documentation"
     }
 
@@ -87,16 +87,16 @@ Example of a relationship request:
 
     {
             "author": {
-                "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537",
+                "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537/",
                 "host": "http://127.0.0.1:8000/",
                 "displayName": "user1",
-                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537"
+                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537/"
             },
             "friend": {
-                "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb",
+                "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/",
                 "host": "http://127.0.0.1:8000/",
                 "displayName": "user2",
-                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb"
+                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/"
             },
             "status": "status_friendship_pending",
             "id": 22
@@ -138,11 +138,11 @@ Example of a post:
         "origin": "http://www.example-source.com",
         "description": "this is a post's description"
         "author": {
-            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
             "displayName": "admin",
             "github": null,
             "host": "http://127.0.0.1:8000/",
-            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
         },
         "comments": []
         "contentType": "text/plain",
@@ -172,10 +172,10 @@ Example of a comment:
         "published": "2017-03-12T06:02:39.031424Z",
         "comment": "hello",
         "author": {
-            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
             "host": "http://127.0.0.1:8000/",
             "displayName": "admin",
-            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
         },
         "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
         "contentType": "text/plain"
