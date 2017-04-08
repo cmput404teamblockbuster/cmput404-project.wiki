@@ -17,21 +17,21 @@ example GET response:
     [
     {
         "author": {
-            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+            "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
             "displayName": "admin",
             "github": null,
             "host": "http://127.0.0.1:8000/",
-            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
         },
         "comments": [
             {
                 "published": "2015-03-12T08:03:39.031424Z",
                 "comment": "hello",
                 "author": {
-                    "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+                    "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
                     "host": "http://127.0.0.1:8000/",
                     "displayName": "admin",
-                    "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+                    "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
                 },
                 "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
             }
@@ -66,7 +66,7 @@ Example POST body:
 
     {
             "author": {
-				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
 				"displayName": "admin",
             },
             "content": "this is a post",
@@ -91,13 +91,13 @@ Example response:
     [
     {
         "content": "Hello World",
-        "id": "dcaff220-4a8a-4bd5-bbcc-3c8258ce1594",
+        "id": "dcaff220-4a8a-4bd5-bbcc-3c8258ce1594/",
         "comments": [
             {
                "author": {
                     "host": "http://example-server.com/",
-                    "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
-                    "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+                    "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
+                    "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
                     "displayName": "Georfge"
                 },
                 "comment": "Comment on Hello World",
@@ -108,9 +108,9 @@ Example response:
         "contentType": "text/plain",
         "author": {
             "displayName": "George",
-            "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+            "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
             "github": null,
-            "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+            "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
             "host": "http://example-server.com"
         },
         "published": "1972-06-05 12:19:22.823634+00:00",
@@ -135,10 +135,10 @@ Example response:
 
     {
           "author":{
-				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367",
+				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
 				"host": "http://127.0.0.1:8000/",
 				"displayName": "admin",
-				"url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367"
+				"url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
           },
           "comments": [], 
           "content": "the outdoors is a great place", 
@@ -177,7 +177,7 @@ Example response:
                       "id":"8d919f29c12e8f97bcbbd34cc908f19ab9496989",
                       "host":"http://127.0.0.1:5454/",
                       "displayName":"GrExample"
-                      "url":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989"
+                      "url":"http://127.0.0.1:5454/8d919f29c12e8f97bcbbd34cc908f19ab9496989/"
                 },
                 "comment":"Sick Olde English"
                 "published":"2015-03-09T13:07:04+00:00",
@@ -201,7 +201,7 @@ Example POST body:
           "comment":"this is a comment",
           "author":{
                 "author":{
-                "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+                "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471/",
                 "displayName":"GrExample Johnson",
           }
     }
@@ -240,8 +240,8 @@ Example response:
                 "host": "http://127.0.0.1:5454/",
                 "displayName": "u15024",
                 "github": null,
-                "url": "http://127.0.0.1:5454/profile/cf273568-0d2c-4901-8acb-0600195bccf8",
-                "id": "http://127.0.0.1:5454/api/author/cf273568-0d2c-4901-8acb-0600195bccf8"
+                "url": "http://127.0.0.1:5454/profile/cf273568-0d2c-4901-8acb-0600195bccf8/",
+                "id": "http://127.0.0.1:5454/api/author/cf273568-0d2c-4901-8acb-0600195bccf8/"
             },
             "content": "this is a post",
             "comments": [],
@@ -264,7 +264,7 @@ Uses [pageination](Docs#pagination-parameters).
 
 Returns:
     * pagination parameters
-    * "[posts](Docs#a-post-object)": An array of the requested user's posts that are visiable to the authorized entity
+    * "[posts](Docs#a-post-object)": An array of the requested user's posts that are visible to the authorized entity
 
 Example response: 
 
@@ -277,11 +277,11 @@ Example response:
     "posts": [
         {
             "author": {
-                "id": "https://example.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89",
+                "id": "https://example.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
                 "displayName": "u33824",
                 "github": null,
                 "host": "http://example.com/",
-                "url": "http://example.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89"
+                "url": "http://example.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
             },
             "comments": [],
             "contentType": "text/plain",
