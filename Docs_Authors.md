@@ -17,16 +17,16 @@ Example response:
         {
             "displayName": "Madchen",
             "github": null,
-            "id": "http://some-server.com:8000/api/author48fe597f-e067-4efe-af78-4a3ba821508b"
+            "id": "http://some-server.com:8000/api/author48fe597f-e067-4efe-af78-4a3ba821508b/"
             "host":"http://some-server.com:8000/"
-            "url":"http://some-server.com:8000/profile/48fe597f-e067-4efe-af78-4a3ba821508b"
+            "url":"http://some-server.com:8000/profile/48fe597f-e067-4efe-af78-4a3ba821508b/"
         },
         {
             "displayName": "johnathan",
             "github": "https://github.com/raddjum.com",
-            "id": "cf273568-0d2c-4901-8acb-0600195bccf8"
+            "id": "http://some-server.com:8000/api/author/cf273568-0d2c-4901-8acb-0600195bccf8/"
             "host":"http://some-server.com:8000/",
-            "url":"http://some-server.com:8000/profile/cf273568-0d2c-4901-8acb-0600195bccf8",
+            "url":"http://some-server.com:8000/profile/cf273568-0d2c-4901-8acb-0600195bccf8/",
         }
     ]
 # service/api/author/all/
@@ -48,16 +48,16 @@ Example response:
         {
             "displayName": "Madchen",
             "github": null,
-            "id": "48fe597f-e067-4efe-af78-4a3ba821508b"
+            "id": "id": "http://some-server.com:8000/api/author/48fe597f-e067-4efe-af78-4a3ba821508b/"
             "host":"http://some-server.com:8000/"
-            "url":"http://some-server.com:8000/48fe597f-e067-4efe-af78-4a3ba821508b"
+            "url":"http://some-server.com:8000/48fe597f-e067-4efe-af78-4a3ba821508b/"
         },
         {
             "displayName": "master",
             "github": "https://github.com/raddjum.com",
-            "id": "6c230034-9add-4979-b875-6ac96aeb6946"
+            "id": "id": "http://example-server.com:9000/api/author/6c230034-9add-4979-b875-6ac96aeb6946/"
             "host":"http://example-server.com:9000/",
-            "url":"http://example-server.com:9000/profile/6c230034-9add-4979-b875-6ac96aeb6946",
+            "url":"http://example-server.com:9000/profile/6c230034-9add-4979-b875-6ac96aeb6946/",
         }
     ]
 
