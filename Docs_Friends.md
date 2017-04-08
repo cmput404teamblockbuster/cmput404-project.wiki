@@ -102,7 +102,7 @@ Methods Allowed:
 
 ### GET service/api/author/{author_uuid}/friends/
 
-Authentication: Currently none needed
+Authentication: Requires HTTP Basic Authentication.
 
 Gets a list of [author object](Docs#an-author-object) ids of all of the given author's friends.
 
