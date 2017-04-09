@@ -2,11 +2,11 @@
 - [x] As an author I want to make posts.
 - [x] As an author, posts I create can link to images.
 - [X] As a server admin, images can be hosted on my server.
-- [ ] As an author, posts I create be private to me**
-- [ ] As an author, posts I create be private to another author**
+- [x] As an author, posts I create be private to me**
+- [x] As an author, posts I create be private to another author**
 - [x] As an author, posts I create be private to my friends**
-- [ ] As an author, posts I create be private to friends of friends
-- [ ] As an author, posts I create be private to only friends on my host
+- [x] As an author, posts I create be private to friends of friends
+- [x] As an author, posts I create be private to only friends on my host
 - [x] As an author, posts I create can be public**
 - [x] As an author, posts I make can be in simple plain text**
 - [x] As an author, posts I make can be in markdown (commonMark is good)
@@ -33,7 +33,7 @@
 - [X] As an author, When I befriend someone it follows them, only when the other authors befriends me do I count as a real friend.**
 - [X] As an author, I want to know if I have friend requests.**
 - [X] As an author I should be able to browse the public posts of everyone**
-- [ ] As an author I should be able to browse the posts of others depending on my status**
+- [x] As an author I should be able to browse the posts of others depending on my status**
 - [X] As a server admin, I want to be able to add nodes to share with
 - [X] As a server admin, I want to be able to remove nodes and stop sharing with them.
 - [X] As a server admin, I can limit nodes connecting to me via authentication.
