@@ -2,7 +2,7 @@
 - [x] As an author I want to make posts.
 - [x] As an author, posts I create can link to images.
 - [X] As a server admin, images can be hosted on my server.
-- [x] As an author, posts I create be private to me**
+- [ ] As an author, posts I create be private to me**
 - [ ] As an author, posts I create be private to another author**
 - [x] As an author, posts I create be private to my friends**
 - [ ] As an author, posts I create be private to friends of friends
@@ -12,8 +12,8 @@
 - [x] As an author, posts I make can be in markdown (commonMark is good)
 - [x] As an author, I want a consistent identity per server
 - [x] As a server admin, I want to host multiple authors on my server**
-- [ ] As a server admin, I want to share or not share posts with users on other servers.
-- [ ] As a server admin, I want to share or not share images with users on other servers.
+- [X] As a server admin, I want to share or not share posts with users on other servers.
+- [X] As a server admin, I want to share or not share images with users on other servers.
 - [x] As an author, I want to pull in my github activity to my “stream”
 - [x] As an author, I want to post posts to my “stream”**
 - [x] As an author, I want to delete my own posts.
