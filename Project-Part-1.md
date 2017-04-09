@@ -1,7 +1,7 @@
 
 - [x] As an author I want to make posts.
 - [x] As an author, posts I create can link to images.
-- [ ] As a server admin, images can be hosted on my server.
+- [X] As a server admin, images can be hosted on my server.
 - [x] As an author, posts I create be private to me**
 - [ ] As an author, posts I create be private to another author**
 - [ ] As an author, posts I create be private to my friends**
@@ -19,7 +19,7 @@
 - [x] As an author, I want to delete my own posts.
 - [x] As an author, I want to befriend local authors**
 - [x] As an author, I want to befriend remote authors
-- [ ] As an author, I want to feel safe about sharing images and posts with my friends – images should not publicly accessible without authentication.
+- [x] As an author, I want to feel safe about sharing images and posts with my friends – images should not publicly accessible without authentication.
 - [X] As an author, I want un-befriend local and remote authors
 - [X] As an author, I want to be able to use my web-browser to manage my profile
 - [X] As an author, I want to be able to use my web-browser to manage/author my posts**
