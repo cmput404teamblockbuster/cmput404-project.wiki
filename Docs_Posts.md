@@ -20,8 +20,8 @@ example GET response:
             "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
             "displayName": "admin",
             "github": null,
-            "host": "http://127.0.0.1:8000/",
-            "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
+            "host": "http://127.0.0.1:8000/api/",
+            "url": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/"
         },
         "comments": [
             {
@@ -29,9 +29,9 @@ example GET response:
                 "comment": "hello",
                 "author": {
                     "id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
-                    "host": "http://127.0.0.1:8000/",
+                    "host": "http://127.0.0.1:8000/api/",
                     "displayName": "admin",
-                    "url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
+                    "url": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/"
                 },
                 "id": "737aa535-4b1d-434c-8e3a-75bbfc30c2cd"
             }
@@ -95,9 +95,9 @@ Example response:
         "comments": [
             {
                "author": {
-                    "host": "http://example-server.com/",
+                    "host": "http://example-server.com/api",
                     "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
-                    "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
+                    "url": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
                     "displayName": "Georfge"
                 },
                 "comment": "Comment on Hello World",
@@ -110,8 +110,8 @@ Example response:
             "displayName": "George",
             "id": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
             "github": null,
-            "url": "http://example-server.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
-            "host": "http://example-server.com"
+            "url": "http://example-server.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/",
+            "host": "http://example-server.com/api"
         },
         "published": "1972-06-05 12:19:22.823634+00:00",
         "visibility": "privacy_public"
@@ -136,9 +136,9 @@ Example response:
     {
           "author":{
 				"id": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/",
-				"host": "http://127.0.0.1:8000/",
+				"host": "http://127.0.0.1:8000/api/",
 				"displayName": "admin",
-				"url": "http://127.0.0.1:8000/profile/d688c7f6-96bc-4674-b82a-4f8425b24367/"
+				"url": "http://127.0.0.1:8000/api/author/d688c7f6-96bc-4674-b82a-4f8425b24367/"
           },
           "comments": [], 
           "content": "the outdoors is a great place", 
@@ -240,7 +240,7 @@ Example response:
                 "host": "http://127.0.0.1:5454/",
                 "displayName": "u15024",
                 "github": null,
-                "url": "http://127.0.0.1:5454/profile/cf273568-0d2c-4901-8acb-0600195bccf8/",
+                "url": "http://127.0.0.1:5454/api/author/cf273568-0d2c-4901-8acb-0600195bccf8/",
                 "id": "http://127.0.0.1:5454/api/author/cf273568-0d2c-4901-8acb-0600195bccf8/"
             },
             "content": "this is a post",
@@ -281,7 +281,7 @@ Example response:
                 "displayName": "u33824",
                 "github": null,
                 "host": "http://example.com/",
-                "url": "http://example.com/profile/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
+                "url": "http://example.com/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
             },
             "comments": [],
             "contentType": "text/plain",
