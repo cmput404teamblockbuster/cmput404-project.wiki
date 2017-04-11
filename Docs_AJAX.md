@@ -11,6 +11,8 @@ in addition to those, we also have some requests that are meant only to be used 
     * Returns the [author object](Docs#an-author-object)for the currently authorized user
 * POST to service/api/posts/{post_id}/comments/ on the "My Stream", "Profile", and "Public Posts" pages
     * Sends the text written in a "Write a comment..." field to the server ass a [comment object](#a-comment-object) to be added as a comment to the chosen post. Is sent when a "SEND" button is clicked 
+* POST to service/api/friendrequest/{relationship_object_id}
+    * This is used to update one of the authorized user's relationships. Hitting a "SEND FRIEND REQUEST", "ACCEPT, "IGNORE", "DEFRIEND", or a "CANCEL" button will send to appropriate [relationship object](#a-user-relationship-request) to the server to update the relationship. 
 
 ### The search button:
 * GET to service/api/author/all/
