@@ -1,16 +1,16 @@
 # Ajax Usage
 > NOTE: All Ajax calls are in the JS files under the directory `root/static/js/components/Requests`
 
-Our front-end uses AJAX primarily to communicate with our back-end. It uses many of the objects and API calls as described in [our documentation](https://github.com/cmput404teamblockbuster/cmput404-project/wiki/Docs)
-in addition to those, we also have some requests that are meant only to be used by the front-end.
+Our front-end uses AJAX primarily to communicate with our back-end. All of the AJAX requests being made are to our own server except for the one to https://github.com. All request to other servers via nodes are handled by the back-end server. It uses many of the objects and API calls as described in [our documentation](https://github.com/cmput404teamblockbuster/cmput404-project/wiki/Docs)
+in addition to those, we also have some requests that are meant only to be used by the front-end. 
 
-# The AJAX requests being made by our front-end on page:
+# The AJAX requests being made by our front-end on the page...
 
 ### Multiple pages:
 * GET to service/api/author/me/ on all pages
     * Returns the [author object](Docs#an-author-object)for the currently authorized user
 * POST to service/api/posts/{post_id}/comments/ on the "My Stream", "Profile", and "Public Posts" pages
-    * Sends the text written in a "Write a comment..." field to the server to be added as a comment to the chosen post. 
+    * Sends the text written in a "Write a comment..." field to the server ass a [comment object](#a-comment-object) to be added as a comment to the chosen post. 
 
 ### The search button:
 * GET to service/api/author/all/
