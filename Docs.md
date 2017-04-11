@@ -48,14 +48,14 @@ Successful request will also return a 200 or a 201 if something was created.
 This represents a user on the service.
 * Has an id, displayName, github, host, url, and bio.
     * "id": This is essentially a string of a url to get the author through the api. It contains the host and uuid of the author
-        * Example id: "http://host/api/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
+        * Example id: "http://host/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
     * "displayName": A string for the name the author has chosen to be known as by aside from their uuid. This name may not be unique across a network of servers but should be the name for the user that is displayed. The name can be 30 character max and may only contain letters, digits, and the @/./+/-/_ characters.
         * Example name: "Bob"
     * "github": A url string to the author's github profile. Currently unused.   
     * "host": A string for the host server of the author. This is the domain name and port of the server where the author originates from. 
         * Example host: "htttp://example-host.hosts.com/"
     * "url": A url string to the author's profile page. It contains the host and uuid of the author.
-        * Example url: "http://host/api/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/api/"
+        * Example url: "http://host/api/api/author/0ee97d5b-f1a8-4029-99e6-28dedf841c89/"
     * "bio": A string of an author's bio that can be set to any text by an author.
 
 Example of an author:
