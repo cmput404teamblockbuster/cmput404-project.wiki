@@ -30,15 +30,15 @@ Example response:
         {
             "author": {
                 "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537/",
-                "host": "http://127.0.0.1:8000/",
+                "host": "http://127.0.0.1:8000/api/",
                 "displayName": "user1",
-                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537/"
+                "url": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537/"
             },
             "friend": {
                 "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/",
-                "host": "http://127.0.0.1:8000/",
+                "host": "http://127.0.0.1:8000/api/",
                 "displayName": "user2",
-                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/"
+                "url": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/"
             },
             "status": "status_friendship_pending",
             "id": 22
@@ -66,15 +66,15 @@ Example body:
     {
           "author": {
                 "id": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/",
-                "host": "http://127.0.0.1:8000/",
+                "host": "http://127.0.0.1:8000/api/",
                 "displayName": "user2",
-                "url": "http://127.0.0.1:8000/profile/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/"
+                "url": "http://127.0.0.1:8000/api/author/45a1f819-a08b-4d0d-ad2f-78d027a0c6fb/"
           },
           "friend": {
                 "id": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537/",
-                "host": "http://127.0.0.1:8000/",
+                "host": "http://127.0.0.1:8000/api/",
                 "displayName": "user1",
-                "url": "http://127.0.0.1:8000/profile/d96e12e4-e6ac-4f18-9921-46c884f34537/"
+                "url": "http://127.0.0.1:8000/api/author/d96e12e4-e6ac-4f18-9921-46c884f34537/"
           }
           "status":"Pending",
           "id":"6"
@@ -115,8 +115,8 @@ Example Response:
     {
         "query": "friends",
         "authors": [
-            "http://127.0.0.1:8000/profile/bfb5c4ff-ca17-43e0-95ca-3870db075dbc/",
-            "http://127.0.0.1:9000/profile/4aae10d5-f5dc-4a9a-9684-5e2a2656b1cf/"
+            "http://127.0.0.1:8000/api/author/bfb5c4ff-ca17-43e0-95ca-3870db075dbc/",
+            "http://127.0.0.1:9000/api/author/4aae10d5-f5dc-4a9a-9684-5e2a2656b1cf/"
         ]
     }
 
@@ -133,9 +133,9 @@ Example Body:
 	"query":"friends",
 	"author":"{author_id}",
 	"authors": [
-	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013/",
-	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891/",
-            "http://127.0.0.1:5454/author/f34505af-4bdf-acbb-3141-59a534cb03cc/",
+	    "http://127.0.0.1:5454/api/author/de305d54-75b4-431b-adb2-eb6b9e546013/",
+	    "http://127.0.0.1:5454/api/author/ae345d54-75b4-431b-adb2-fb6b9e547891/",
+            "http://127.0.0.1:5454/api/author/f34505af-4bdf-acbb-3141-59a534cb03cc/",
   	]
     }
 
@@ -146,8 +146,8 @@ Example Response
  	"author":"{author_id}", # where {author_id} is the full URL of the author in question
  	# Array of Author ids who are friends
 	"authors": [
-	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013/",
-	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891/",
+	    "http://127.0.0.1:5454/api/author/de305d54-75b4-431b-adb2-eb6b9e546013/",
+	    "http://127.0.0.1:5454/api/author/ae345d54-75b4-431b-adb2-fb6b9e547891/",
   	]
     }
 
