@@ -10,7 +10,7 @@ in addition to those, we also have some requests that are meant only to be used 
 * GET to service/api/author/me/ on all pages
     * Returns the [author object](Docs#an-author-object)for the currently authorized user
 * POST to service/api/posts/{post_id}/comments/ on the "My Stream", "Profile", and "Public Posts" pages
-    * Sends the text written in a "Write a comment..." field to the server ass a [comment object](#a-comment-object) to be added as a comment to the chosen post. 
+    * Sends the text written in a "Write a comment..." field to the server ass a [comment object](#a-comment-object) to be added as a comment to the chosen post. Is sent when a "SEND" button is clicked 
 
 ### The search button:
 * GET to service/api/author/all/
