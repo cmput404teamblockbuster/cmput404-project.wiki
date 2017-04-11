@@ -42,6 +42,8 @@ Successful request will also return a 200 or a 201 if something was created.
 * 404_NOT_FOUND
     * Should mean that the requested resource does not exist. 
 
+# AJAX
+* Our AJAX usage is documented on [this page](https://github.com/cmput404teamblockbuster/cmput404-project/wiki/Docs_AJAX).
 # Common objects
 
 ## An author object
@@ -70,8 +72,6 @@ Example of an author:
     }
 
 **When providing an author for a request, currently only the id and display name needs to be given.**
-
-
 
 ## A user relationship request
 This represents a relationship between two authors. 
