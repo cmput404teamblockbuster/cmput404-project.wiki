@@ -258,7 +258,7 @@ Methods Allowed:
 
 Authentication: Requires HTTP Basic authentication.
 
-Retrieves posts made by the provided author that are visible to the currently authenticated user.
+Retrieves posts made by the provided author that are visible to the currently authenticated user. If this request is made by an accepted node all of the given author's posts will be returned except for server only posts.
 
 Uses [pageination](Docs#pagination-parameters).
 
