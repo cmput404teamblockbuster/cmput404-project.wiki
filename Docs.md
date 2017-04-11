@@ -42,7 +42,7 @@ Successful request will also return a 200 or a 201 if something was created.
 * 404_NOT_FOUND
     * Should mean that the requested resource does not exist. 
 
-# AJAX
+### AJAX
 * Our AJAX usage is documented on [this page](https://github.com/cmput404teamblockbuster/cmput404-project/wiki/Docs_AJAX).
 # Common objects
 
